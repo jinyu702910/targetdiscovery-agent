@@ -1,0 +1,35 @@
+{
+  "id": "GS-16",
+  "level": "skeleton",
+  "mode": "agent",
+  "category": "interpretability",
+  "title": "因果图合同：CausalGraph schema 与统计量合法",
+  "agent_status": "done",
+  "run_dir": "G:\\deepcamp\\agent\\runs\\task-5a3c39526c48",
+  "score": 1.0,
+  "n_effective_pass": 2,
+  "n_checks": 2,
+  "checks": [
+    {
+      "check": "files_exist",
+      "files": [
+        "causal_graph.json"
+      ],
+      "passed": true,
+      "effective_passed": true,
+      "detail": "全部存在"
+    },
+    {
+      "check": "causal_graph_valid",
+      "accuracy_min": 0.6,
+      "accuracy_max": 0.7,
+      "p_max": 0.01,
+      "why": "v1.1 合同; Nature 复现口径 94/147=64%, 置换 P=2e-4",
+      "passed": true,
+      "effective_passed": true,
+      "detail": "accuracy=0.639 ∈ [0.6,0.7], P=0.0002 ≤ 0.01 → True"
+    }
+  ],
+  "elapsed_s": 0.0,
+  "ran_at": "2026-08-02 23:15:21"
+}

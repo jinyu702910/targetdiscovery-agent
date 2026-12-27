@@ -1,0 +1,170 @@
+{
+  "generated_at": "2026-07-31T12:16:04.231099+00:00",
+  "code_version": "pilot-v0.2.0",
+  "status": "ready_for_handoff",
+  "disease_case_control": {
+    "ready": true,
+    "cells": 68627,
+    "genes": 10160,
+    "nnz": 65193915,
+    "diseased_donors": 7,
+    "healthy_donors": 9,
+    "donors_by_disease_and_tissue": [
+      {
+        "disease_assignment": "diseased",
+        "tissue_assignment": "PBMC",
+        "donors": 7
+      },
+      {
+        "disease_assignment": "diseased",
+        "tissue_assignment": "R",
+        "donors": 7
+      },
+      {
+        "disease_assignment": "healthy",
+        "tissue_assignment": "PBMC",
+        "donors": 8
+      },
+      {
+        "disease_assignment": "healthy",
+        "tissue_assignment": "R",
+        "donors": 8
+      }
+    ],
+    "markers_scanned": [
+      "TNF",
+      "IL32",
+      "LTB",
+      "IL7R",
+      "IFITM3",
+      "ISG15",
+      "JAK1",
+      "TYK2",
+      "ITGA4",
+      "CXCL8",
+      "S100A8",
+      "S100A9",
+      "FCGR3A"
+    ],
+    "evidence_records": 130,
+    "minimum_cells_per_pseudobulk_group": 20,
+    "donor_groups_total": 149,
+    "donor_groups_excluded_below_minimum": 19
+  },
+  "observed_perturbation": {
+    "ready": true,
+    "matrix": {
+      "banner": "%%MatrixMarket matrix coordinate integer general",
+      "rows": 36755,
+      "cols": 103805,
+      "nnz": 264594772
+    },
+    "barcodes": 103805,
+    "features": 36755,
+    "feature_types": {
+      "Gene Expression": 36601,
+      "CRISPR Guide Capture": 154
+    },
+    "guide_rows": 89751,
+    "assignment_types": {
+      "single_guide": 61041,
+      "multi_guide": 28710
+    },
+    "guides": 154,
+    "target_genes": 73,
+    "control_labels": 1,
+    "target_guides": 146,
+    "control_guides": 8,
+    "guide_feature_set_match": true,
+    "single_guide_class_cells": {
+      "target": 57041,
+      "control": 4000
+    },
+    "guide_columns": [
+      "cell_barcode",
+      "num_features",
+      "feature_call",
+      "num_umis",
+      "barcode_in_matrix",
+      "assignment_type",
+      "target_gene",
+      "perturbation_class"
+    ],
+    "guide_to_matrix_match_fraction": 1.0,
+    "matrix_barcode_guide_coverage_fraction": 0.864611531236453,
+    "matrix_barcodes_without_guide_call": 14054,
+    "quality_flags": [
+      "multi_guide_cells_excluded_from_single_guide_inventory",
+      "matrix_cells_without_guide_assignment_retained_in_expression_matrix"
+    ]
+  },
+  "prediction_benchmark": {
+    "ready": true,
+    "matrix": {
+      "banner": "%%MatrixMarket matrix coordinate integer general",
+      "rows": 33694,
+      "cols": 111668,
+      "nnz": 362199631
+    },
+    "barcodes": 111668,
+    "genes": 33694,
+    "identity_rows": 111445,
+    "raw_identity_labels": 290,
+    "construct_conditions": 287,
+    "biological_conditions": 237,
+    "identity_columns": [
+      "cell_barcode",
+      "guide_identity",
+      "read_count",
+      "UMI_count",
+      "coverage",
+      "gemgroup",
+      "good_coverage",
+      "number_of_cells",
+      "barcode_in_matrix",
+      "condition_label",
+      "mirrored_identity",
+      "target_a",
+      "target_b",
+      "pilot_condition_type",
+      "biological_condition_label",
+      "qc_pass"
+    ],
+    "condition_types": {
+      "single_gene": 57831,
+      "combination": 41759,
+      "control": 11855
+    },
+    "qc_condition_types": {
+      "single_gene": 47269,
+      "combination": 34197,
+      "control": 9702
+    },
+    "qc_pass_rows": 91168,
+    "qc_rule": "good_coverage == true and number_of_cells == 1",
+    "identity_to_matrix_match_fraction": 1.0,
+    "matrix_barcode_identity_coverage_fraction": 0.9980030089192965,
+    "matrix_barcode_qc_identity_coverage_fraction": 0.816420102446538,
+    "matrix_barcodes_without_identity": 223,
+    "matrix_barcodes_without_qc_identity": 20500,
+    "good_coverage_counts": {
+      "True": 104507,
+      "False": 6938
+    },
+    "number_of_cells_counts": {
+      "0": 6938,
+      "1": 91168,
+      "2": 11885,
+      "3": 1286,
+      "4": 147,
+      "5": 18,
+      "6": 2,
+      "10": 1
+    },
+    "quality_flags": [
+      "benchmark_only_not_disease_evidence",
+      "low_coverage_and_multiplet_rows_excluded_from_qc_inventory",
+      "matrix_cells_without_identity_retained_in_expression_matrix"
+    ]
+  }
+}

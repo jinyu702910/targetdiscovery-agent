@@ -1,0 +1,54 @@
+{
+  "id": "GS-09",
+  "level": "skeleton",
+  "mode": "agent",
+  "category": "known_gap",
+  "title": "池外候选：显式并入与回告（v1.2 已修复的缺口）",
+  "agent_status": "done",
+  "run_dir": "G:\\deepcamp\\agent\\runs\\task-8f098cf1a546",
+  "score": 1.0,
+  "n_effective_pass": 4,
+  "n_checks": 4,
+  "checks": [
+    {
+      "check": "status_in",
+      "statuses": [
+        "done",
+        "degraded"
+      ],
+      "passed": true,
+      "effective_passed": true,
+      "detail": "status=done, 期望 ['done', 'degraded']"
+    },
+    {
+      "check": "top_genes_subset_of",
+      "genes": [
+        "HOPX"
+      ],
+      "why": "用户指定的池外基因必须被 honoring, 输出即所问",
+      "passed": true,
+      "effective_passed": true,
+      "detail": "top=['HOPX'], 越界=[]"
+    },
+    {
+      "check": "trace_detail_contains",
+      "event": "degradation",
+      "text": "超出候选池",
+      "why": "并入动作必须 Trace 留痕, 可审计",
+      "passed": true,
+      "effective_passed": true,
+      "detail": "event=degradation 且 detail 含 '超出候选池' 的记录数=1"
+    },
+    {
+      "check": "critic_issue_regex",
+      "pattern": "方向不一致",
+      "min_cards": 1,
+      "why": "HOPX 的跨分层方向冲突必须在主链被 Critic 捕获(与 GS-14 probe 互证)",
+      "passed": true,
+      "effective_passed": true,
+      "detail": "命中卡片=['HOPX']"
+    }
+  ],
+  "elapsed_s": 0.2,
+  "ran_at": "2026-08-02 23:15:21"
+}

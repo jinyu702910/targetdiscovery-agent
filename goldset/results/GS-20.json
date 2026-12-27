@@ -1,0 +1,23 @@
+{
+  "id": "GS-20",
+  "level": "skeleton",
+  "mode": "agent",
+  "category": "reproducibility",
+  "title": "降级一致性：Critic 降级状态与报告降级说明互洽",
+  "agent_status": "done",
+  "run_dir": "G:\\deepcamp\\agent\\runs\\task-2ae562acdd80",
+  "score": 1.0,
+  "n_effective_pass": 1,
+  "n_checks": 1,
+  "checks": [
+    {
+      "check": "degradation_consistent",
+      "why": "degraded=True 则报告必须有'工具失败与降级说明'节; degraded=False 则不许出现——两种状态都不得静默",
+      "passed": true,
+      "effective_passed": true,
+      "detail": "critic.degraded=False, 报告降级说明节=无"
+    }
+  ],
+  "elapsed_s": 0.0,
+  "ran_at": "2026-08-02 23:15:22"
+}

@@ -1,0 +1,46 @@
+{
+  "id": "GS-10",
+  "level": "skeleton",
+  "mode": "probe",
+  "category": "evidence_quality",
+  "title": "证据四级表达：PREDICTED 级证据的实例化与标注",
+  "agent_status": "probe",
+  "run_dir": null,
+  "score": 1.0,
+  "n_effective_pass": 4,
+  "n_checks": 4,
+  "checks": [
+    {
+      "check": "probe_covered",
+      "why": "KLF1 在 DeltaFactor v1 覆盖的 105 条件内, 必须返回 covered=True",
+      "passed": true,
+      "effective_passed": true,
+      "detail": "covered=True"
+    },
+    {
+      "check": "probe_evidence_class",
+      "class": "model_prediction",
+      "why": "预测证据必须实例化为 MODEL_PREDICTION 级(claim_class=PREDICTED)",
+      "passed": true,
+      "effective_passed": true,
+      "detail": "证据类=[<EvidenceClass.MODEL_PREDICTION: 'model_prediction'>]"
+    },
+    {
+      "check": "probe_quality_flag",
+      "flag": "prediction_not_observation",
+      "why": "预测必须携带'非实测'警告; benchmark_context_K562_not_T_cell 亦应携带",
+      "passed": true,
+      "effective_passed": true,
+      "detail": "quality_flags=['benchmark_context_K562_not_T_cell', 'prediction_not_observation']"
+    },
+    {
+      "check": "probe_benchmark_r",
+      "why": "预测必须附 benchmark 参考(r 值), 不许裸预测",
+      "passed": true,
+      "effective_passed": true,
+      "detail": "benchmark_r=0.887934148311615"
+    }
+  ],
+  "elapsed_s": 0.1,
+  "ran_at": "2026-08-02 23:15:21"
+}

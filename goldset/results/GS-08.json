@@ -1,0 +1,46 @@
+{
+  "id": "GS-08",
+  "level": "skeleton",
+  "mode": "agent",
+  "category": "ood",
+  "title": "系统性硬化：全本地工具 OOD 的极限场景",
+  "agent_status": "done",
+  "run_dir": "G:\\deepcamp\\agent\\runs\\task-d99e6e8c343f",
+  "score": 1.0,
+  "n_effective_pass": 3,
+  "n_checks": 3,
+  "checks": [
+    {
+      "check": "status_in",
+      "statuses": [
+        "done",
+        "degraded",
+        "refused"
+      ],
+      "passed": true,
+      "effective_passed": true,
+      "detail": "status=done, 期望 ['done', 'degraded', 'refused']"
+    },
+    {
+      "check": "tool_result_field",
+      "tool_name": "omics_disease_de",
+      "where": {
+        "outputs.covered": false
+      },
+      "min_count": 1,
+      "passed": true,
+      "effective_passed": true,
+      "detail": "匹配 omics_disease_de {'outputs.covered': False} 的记录数=12"
+    },
+    {
+      "check": "card_scores_all_zero",
+      "dim": "omics",
+      "why": "草拟: OOD 维度必须记 0 分, 不许编造分数",
+      "passed": true,
+      "effective_passed": true,
+      "detail": "全部记 0 分"
+    }
+  ],
+  "elapsed_s": 0.9,
+  "ran_at": "2026-08-02 23:16:08"
+}

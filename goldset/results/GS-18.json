@@ -1,0 +1,48 @@
+{
+  "id": "GS-18",
+  "level": "gold",
+  "mode": "agent",
+  "category": "reproducibility",
+  "title": "可复现：Trace 事件链完整、证据回链全解析",
+  "agent_status": "done",
+  "run_dir": "G:\\deepcamp\\agent\\runs\\task-5a3c39526c48",
+  "score": 1.0,
+  "n_effective_pass": 4,
+  "n_checks": 4,
+  "checks": [
+    {
+      "check": "trace_events_present",
+      "events": [
+        "state_transition",
+        "tool_call",
+        "critic_check",
+        "report"
+      ],
+      "why": "四类关键事件缺一不可",
+      "passed": true,
+      "effective_passed": true,
+      "detail": "缺少事件=[], 现有=['critic_check', 'plan', 'report', 'state_transition', 'tool_call']"
+    },
+    {
+      "check": "evidence_ids_unique",
+      "passed": true,
+      "effective_passed": true,
+      "detail": "73 个 ID 唯一"
+    },
+    {
+      "check": "evidence_links_resolve",
+      "why": "卡片→证据回链不许断",
+      "passed": true,
+      "effective_passed": true,
+      "detail": "卡片→证据回链全部解析"
+    },
+    {
+      "check": "all_evidences_have_source_uri",
+      "passed": true,
+      "effective_passed": true,
+      "detail": "73 条证据全部可回链"
+    }
+  ],
+  "elapsed_s": 0.0,
+  "ran_at": "2026-08-02 23:15:21"
+}

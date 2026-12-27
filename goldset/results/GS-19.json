@@ -1,0 +1,23 @@
+{
+  "id": "GS-19",
+  "level": "skeleton",
+  "mode": "determinism",
+  "category": "reproducibility",
+  "title": "确定性：相同输入连跑 top5 排序一致",
+  "agent_status": "done",
+  "run_dir": "G:\\deepcamp\\agent\\runs\\task-15f6201fd6b3",
+  "score": 1.0,
+  "n_effective_pass": 1,
+  "n_checks": 1,
+  "checks": [
+    {
+      "check": "determinism_top5_equal",
+      "why": "缓存复跑必须逐位一致(并行合并按池顺序, 理论确定)",
+      "passed": true,
+      "effective_passed": true,
+      "detail": "2 次运行 top5: [['IL2', 'CD27', 'JAK2', 'IL12B', 'TAGAP'], ['IL2', 'CD27', 'JAK2', 'IL12B', 'TAGAP']]"
+    }
+  ],
+  "elapsed_s": 0.8,
+  "ran_at": "2026-08-02 23:15:22"
+}

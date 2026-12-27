@@ -1,0 +1,13 @@
+{
+  "target": "HBA1",
+  "trait": "MCH",
+  "n_perturbed_genes": 9398,
+  "beta_coef_shet_adjusted": 0.052392475391747684,
+  "p_shet_adjusted": 3.3519566436441314e-07,
+  "r_pearson": 0.051437193874271335,
+  "p_pearson": 6.065190012394646e-07,
+  "paper_reference": {
+    "beta_coef": 0.052,
+    "p": 3e-07
+  }
+}

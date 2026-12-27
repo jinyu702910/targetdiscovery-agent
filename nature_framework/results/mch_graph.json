@@ -1,0 +1,1041 @@
+{
+  "trait": "MCH",
+  "nodes": [
+    {
+      "id": "MCH",
+      "type": "trait",
+      "label": "Mean corpuscular haemoglobin"
+    },
+    {
+      "id": "P1",
+      "type": "program",
+      "label": "Mitochondrial translation",
+      "mean_gamma_top100": -0.0265154143454993,
+      "regulator_r": 0.0449340995235469
+    },
+    {
+      "id": "P13",
+      "type": "program",
+      "label": "Program 13 (top: TUBB, TYMS, DUT)",
+      "mean_gamma_top100": 0.0143691666696652,
+      "regulator_r": -0.0081323668608112
+    },
+    {
+      "id": "P16",
+      "type": "program",
+      "label": "p53 / cell-cycle arrest",
+      "mean_gamma_top100": -0.0124631768185935,
+      "regulator_r": -0.0627177418256888
+    },
+    {
+      "id": "P17",
+      "type": "program",
+      "label": "Program 17 (top: HMMR, ASPM, TOP2A)",
+      "mean_gamma_top100": 0.0209883997779748,
+      "regulator_r": -0.0303736375998545
+    },
+    {
+      "id": "P2",
+      "type": "program",
+      "label": "Program 2 (top: SRM, HSPE1, FABP5)",
+      "mean_gamma_top100": -0.0001012853338971,
+      "regulator_r": 0.0445926282048237
+    },
+    {
+      "id": "P25",
+      "type": "program",
+      "label": "Cell cycle (G2/M)",
+      "mean_gamma_top100": 0.0205515710052256,
+      "regulator_r": -0.0432237826649164
+    },
+    {
+      "id": "P28",
+      "type": "program",
+      "label": "Erythroid membrane & heme",
+      "mean_gamma_top100": -0.0058824940373971,
+      "regulator_r": -0.0346634538772068
+    },
+    {
+      "id": "P3",
+      "type": "program",
+      "label": "Program 3 (top: HSP90AA1, HMGB1, PTTG1)",
+      "mean_gamma_top100": -0.0103821359306444,
+      "regulator_r": 0.0519934657726469
+    },
+    {
+      "id": "P33",
+      "type": "program",
+      "label": "Endosome / actin",
+      "mean_gamma_top100": -0.0068513049750035,
+      "regulator_r": -0.0364850024853386
+    },
+    {
+      "id": "P4",
+      "type": "program",
+      "label": "Cell cycle (S phase)",
+      "mean_gamma_top100": 0.0123255472830525,
+      "regulator_r": 0.0431790451596007
+    },
+    {
+      "id": "P40",
+      "type": "program",
+      "label": "Hemoglobin synthesis",
+      "mean_gamma_top100": -0.0332937037970284,
+      "regulator_r": 0.0375499081716824
+    },
+    {
+      "id": "P41",
+      "type": "program",
+      "label": "Program 41 (top: AIF1, LST1, TYROBP)",
+      "mean_gamma_top100": -0.0061844774443644,
+      "regulator_r": -0.0395102072777955
+    },
+    {
+      "id": "P5",
+      "type": "program",
+      "label": "Transcriptional regulation",
+      "mean_gamma_top100": -0.036310390438502,
+      "regulator_r": -0.0443167450307075
+    },
+    {
+      "id": "P56",
+      "type": "program",
+      "label": "Program 56 (top: PAPOLA, DYNC1H1, MARK3)",
+      "mean_gamma_top100": -0.0158166358537842,
+      "regulator_r": -0.0351690758048885
+    },
+    {
+      "id": "P9",
+      "type": "program",
+      "label": "Histone / chromatin",
+      "mean_gamma_top100": 0.0114711689323087,
+      "regulator_r": 0.0148255996407783
+    },
+    {
+      "id": "ATR",
+      "type": "gene",
+      "gamma": -0.207525067837663,
+      "correct": true
+    },
+    {
+      "id": "HSPA9",
+      "type": "gene",
+      "gamma": -0.348140569243585,
+      "correct": true
+    },
+    {
+      "id": "SUPT5H",
+      "type": "gene",
+      "gamma": -0.876498461675307,
+      "correct": true
+    },
+    {
+      "id": "ABCB10",
+      "type": "gene",
+      "gamma": -0.301998047241632,
+      "correct": false
+    },
+    {
+      "id": "EIF2B4",
+      "type": "gene",
+      "gamma": -0.203871168302283,
+      "correct": true
+    },
+    {
+      "id": "POLR2G",
+      "type": "gene",
+      "gamma": -0.176108668408496,
+      "correct": true
+    },
+    {
+      "id": "RPTOR",
+      "type": "gene",
+      "gamma": -0.38897584303023,
+      "correct": true
+    },
+    {
+      "id": "MTOR",
+      "type": "gene",
+      "gamma": -0.318489961335125,
+      "correct": true
+    },
+    {
+      "id": "MED14",
+      "type": "gene",
+      "gamma": -0.267118714652871,
+      "correct": true
+    },
+    {
+      "id": "POLR3A",
+      "type": "gene",
+      "gamma": -0.113881240730311,
+      "correct": true
+    },
+    {
+      "id": "MED17",
+      "type": "gene",
+      "gamma": -0.517924032778627,
+      "correct": true
+    },
+    {
+      "id": "CCNA2",
+      "type": "gene",
+      "gamma": 0.566271515725244,
+      "correct": true
+    },
+    {
+      "id": "CAD",
+      "type": "gene",
+      "gamma": 0.474214216182957,
+      "correct": true
+    },
+    {
+      "id": "CEP350",
+      "type": "gene",
+      "gamma": -0.230833891991437,
+      "correct": true
+    },
+    {
+      "id": "SPTA1",
+      "type": "gene",
+      "gamma": 0.254221611332165,
+      "correct": true
+    },
+    {
+      "id": "RNF20",
+      "type": "gene",
+      "gamma": -0.391385733460015,
+      "correct": true
+    },
+    {
+      "id": "NIPBL",
+      "type": "gene",
+      "gamma": -0.113589703084675,
+      "correct": true
+    },
+    {
+      "id": "MED23",
+      "type": "gene",
+      "gamma": -0.153307544502695,
+      "correct": true
+    },
+    {
+      "id": "CCNF",
+      "type": "gene",
+      "gamma": 0.126732044232252,
+      "correct": false
+    },
+    {
+      "id": "G2E3",
+      "type": "gene",
+      "gamma": -0.1828781629767,
+      "correct": false
+    },
+    {
+      "id": "CAAP1",
+      "type": "gene",
+      "gamma": -0.165318980079694,
+      "correct": false
+    },
+    {
+      "id": "EIF3F",
+      "type": "gene",
+      "gamma": -0.120263790802333,
+      "correct": true
+    },
+    {
+      "id": "CNOT11",
+      "type": "gene",
+      "gamma": -0.121188286112993,
+      "correct": false
+    },
+    {
+      "id": "SYMPK",
+      "type": "gene",
+      "gamma": -0.133100750496953,
+      "correct": true
+    },
+    {
+      "id": "CBFA2T3",
+      "type": "gene",
+      "gamma": 0.137057948467917,
+      "correct": true
+    },
+    {
+      "id": "DNAJC13",
+      "type": "gene",
+      "gamma": -0.378714170754495,
+      "correct": true
+    },
+    {
+      "id": "TNRC6B",
+      "type": "gene",
+      "gamma": -0.250594435441939,
+      "correct": true
+    },
+    {
+      "id": "POLE",
+      "type": "gene",
+      "gamma": 0.258920363616271,
+      "correct": true
+    },
+    {
+      "id": "CALR",
+      "type": "gene",
+      "gamma": 0.319913638917456,
+      "correct": true
+    },
+    {
+      "id": "SALL4",
+      "type": "gene",
+      "gamma": -0.103730445608278,
+      "correct": false
+    },
+    {
+      "id": "NF1",
+      "type": "gene",
+      "gamma": -0.150076596060521,
+      "correct": false
+    },
+    {
+      "id": "HUWE1",
+      "type": "gene",
+      "gamma": -0.182812715970234,
+      "correct": false
+    },
+    {
+      "id": "TRIP12",
+      "type": "gene",
+      "gamma": -0.105024829456147,
+      "correct": true
+    },
+    {
+      "id": "WDFY3",
+      "type": "gene",
+      "gamma": -0.12298184367724,
+      "correct": true
+    },
+    {
+      "id": "RNASEH2B",
+      "type": "gene",
+      "gamma": -0.1079741553281,
+      "correct": true
+    },
+    {
+      "id": "EIF3E",
+      "type": "gene",
+      "gamma": -0.470094337932415,
+      "correct": true
+    },
+    {
+      "id": "TRAPPC10",
+      "type": "gene",
+      "gamma": -0.102196607574562,
+      "correct": true
+    },
+    {
+      "id": "PIK3CD",
+      "type": "gene",
+      "gamma": -0.116686466983664,
+      "correct": false
+    }
+  ],
+  "edges": [
+    {
+      "source": "P1",
+      "target": "MCH",
+      "weight": 0.014708064836940505,
+      "burden_sign": -1
+    },
+    {
+      "source": "P13",
+      "target": "MCH",
+      "weight": -0.008984922450287522,
+      "burden_sign": 1
+    },
+    {
+      "source": "P16",
+      "target": "MCH",
+      "weight": -0.041169958445780384,
+      "burden_sign": -1
+    },
+    {
+      "source": "P17",
+      "target": "MCH",
+      "weight": 0.005300619941996473,
+      "burden_sign": 1
+    },
+    {
+      "source": "P2",
+      "target": "MCH",
+      "weight": 0.009219344061162326,
+      "burden_sign": -1
+    },
+    {
+      "source": "P25",
+      "target": "MCH",
+      "weight": -0.04064162665656155,
+      "burden_sign": 1
+    },
+    {
+      "source": "P28",
+      "target": "MCH",
+      "weight": -0.026211786696105677,
+      "burden_sign": -1
+    },
+    {
+      "source": "P3",
+      "target": "MCH",
+      "weight": 0.007912753156818253,
+      "burden_sign": -1
+    },
+    {
+      "source": "P33",
+      "target": "MCH",
+      "weight": -0.024858308901341594,
+      "burden_sign": -1
+    },
+    {
+      "source": "P4",
+      "target": "MCH",
+      "weight": 0.010596744121468622,
+      "burden_sign": 1
+    },
+    {
+      "source": "P40",
+      "target": "MCH",
+      "weight": 0.07279650359806109,
+      "burden_sign": -1
+    },
+    {
+      "source": "P41",
+      "target": "MCH",
+      "weight": -0.00227996838686058,
+      "burden_sign": -1
+    },
+    {
+      "source": "P5",
+      "target": "MCH",
+      "weight": 0.0174724454558868,
+      "burden_sign": -1
+    },
+    {
+      "source": "P56",
+      "target": "MCH",
+      "weight": -0.012500695840580223,
+      "burden_sign": -1
+    },
+    {
+      "source": "P9",
+      "target": "MCH",
+      "weight": 0.018441388777032185,
+      "burden_sign": 1
+    },
+    {
+      "source": "ATR",
+      "target": "P1",
+      "weight": -0.752647011223916
+    },
+    {
+      "source": "HSPA9",
+      "target": "P1",
+      "weight": -0.636600364522768
+    },
+    {
+      "source": "SUPT5H",
+      "target": "P1",
+      "weight": -0.564861884337461
+    },
+    {
+      "source": "ABCB10",
+      "target": "P1",
+      "weight": -0.49745431516171
+    },
+    {
+      "source": "EIF2B4",
+      "target": "P1",
+      "weight": -0.480774297756577
+    },
+    {
+      "source": "POLR2G",
+      "target": "P1",
+      "weight": -0.345799660913771
+    },
+    {
+      "source": "RPTOR",
+      "target": "P1",
+      "weight": -0.302308060305126
+    },
+    {
+      "source": "MTOR",
+      "target": "P1",
+      "weight": -0.250893965087133
+    },
+    {
+      "source": "MED14",
+      "target": "P13",
+      "weight": 0.70410963120944
+    },
+    {
+      "source": "POLR3A",
+      "target": "P13",
+      "weight": -0.507017608796838
+    },
+    {
+      "source": "MED17",
+      "target": "P13",
+      "weight": 0.496456564626947
+    },
+    {
+      "source": "CCNA2",
+      "target": "P13",
+      "weight": 0.48258930131929
+    },
+    {
+      "source": "HSPA9",
+      "target": "P13",
+      "weight": -0.368763383518797
+    },
+    {
+      "source": "CAD",
+      "target": "P13",
+      "weight": 0.351461383023551
+    },
+    {
+      "source": "CEP350",
+      "target": "P13",
+      "weight": 0.338268147893314
+    },
+    {
+      "source": "SPTA1",
+      "target": "P13",
+      "weight": 0.31002538650068
+    },
+    {
+      "source": "SUPT5H",
+      "target": "P16",
+      "weight": 3.16329782390808
+    },
+    {
+      "source": "MED17",
+      "target": "P16",
+      "weight": 2.74612963707956
+    },
+    {
+      "source": "POLR2G",
+      "target": "P16",
+      "weight": 2.10056361181685
+    },
+    {
+      "source": "RNF20",
+      "target": "P16",
+      "weight": 1.96420473801065
+    },
+    {
+      "source": "HSPA9",
+      "target": "P16",
+      "weight": 1.87216670501874
+    },
+    {
+      "source": "MED14",
+      "target": "P16",
+      "weight": 1.68569211564914
+    },
+    {
+      "source": "EIF2B4",
+      "target": "P16",
+      "weight": 1.31863958814645
+    },
+    {
+      "source": "NIPBL",
+      "target": "P16",
+      "weight": 1.03086620601363
+    },
+    {
+      "source": "MED23",
+      "target": "P17",
+      "weight": 0.716911253526392
+    },
+    {
+      "source": "POLR2G",
+      "target": "P17",
+      "weight": 0.634225659722209
+    },
+    {
+      "source": "MED14",
+      "target": "P17",
+      "weight": 0.566326110814778
+    },
+    {
+      "source": "CCNF",
+      "target": "P17",
+      "weight": 0.549080007438031
+    },
+    {
+      "source": "HSPA9",
+      "target": "P17",
+      "weight": -0.530139344087916
+    },
+    {
+      "source": "G2E3",
+      "target": "P17",
+      "weight": -0.422263428632922
+    },
+    {
+      "source": "SUPT5H",
+      "target": "P17",
+      "weight": 0.389290475551245
+    },
+    {
+      "source": "CAAP1",
+      "target": "P17",
+      "weight": -0.380387146299747
+    },
+    {
+      "source": "MED14",
+      "target": "P2",
+      "weight": -0.735312153886396
+    },
+    {
+      "source": "RNF20",
+      "target": "P2",
+      "weight": -0.686152321658299
+    },
+    {
+      "source": "SPTA1",
+      "target": "P2",
+      "weight": 0.606369209869319
+    },
+    {
+      "source": "POLR3A",
+      "target": "P2",
+      "weight": -0.478053081593355
+    },
+    {
+      "source": "EIF2B4",
+      "target": "P2",
+      "weight": -0.472760481919414
+    },
+    {
+      "source": "HSPA9",
+      "target": "P2",
+      "weight": -0.462767747736818
+    },
+    {
+      "source": "EIF3F",
+      "target": "P2",
+      "weight": -0.440994264196089
+    },
+    {
+      "source": "CNOT11",
+      "target": "P2",
+      "weight": 0.41219199527809
+    },
+    {
+      "source": "SUPT5H",
+      "target": "P25",
+      "weight": 0.509156769009932
+    },
+    {
+      "source": "CCNF",
+      "target": "P25",
+      "weight": 0.504650992608984
+    },
+    {
+      "source": "MED14",
+      "target": "P25",
+      "weight": 0.452061455257117
+    },
+    {
+      "source": "CAAP1",
+      "target": "P25",
+      "weight": -0.419860227177979
+    },
+    {
+      "source": "MED17",
+      "target": "P25",
+      "weight": 0.417608245759386
+    },
+    {
+      "source": "POLR2G",
+      "target": "P25",
+      "weight": 0.410830039831214
+    },
+    {
+      "source": "G2E3",
+      "target": "P25",
+      "weight": -0.378441423873522
+    },
+    {
+      "source": "SYMPK",
+      "target": "P25",
+      "weight": 0.322628547868773
+    },
+    {
+      "source": "RNF20",
+      "target": "P28",
+      "weight": 2.21466894419635
+    },
+    {
+      "source": "MED17",
+      "target": "P28",
+      "weight": 1.7962256103202
+    },
+    {
+      "source": "RPTOR",
+      "target": "P28",
+      "weight": 1.73314600146682
+    },
+    {
+      "source": "MED14",
+      "target": "P28",
+      "weight": 1.69447089955447
+    },
+    {
+      "source": "MTOR",
+      "target": "P28",
+      "weight": 1.59718339112602
+    },
+    {
+      "source": "ABCB10",
+      "target": "P28",
+      "weight": 1.06980748132314
+    },
+    {
+      "source": "CBFA2T3",
+      "target": "P28",
+      "weight": 1.05902986161489
+    },
+    {
+      "source": "CAD",
+      "target": "P28",
+      "weight": 1.03498307483381
+    },
+    {
+      "source": "SUPT5H",
+      "target": "P3",
+      "weight": -0.797324219104649
+    },
+    {
+      "source": "POLR2G",
+      "target": "P3",
+      "weight": -0.794160314759544
+    },
+    {
+      "source": "NIPBL",
+      "target": "P3",
+      "weight": -0.769419908720022
+    },
+    {
+      "source": "MED14",
+      "target": "P3",
+      "weight": -0.697704807779741
+    },
+    {
+      "source": "HSPA9",
+      "target": "P3",
+      "weight": -0.679809414370993
+    },
+    {
+      "source": "MTOR",
+      "target": "P3",
+      "weight": -0.627487116010555
+    },
+    {
+      "source": "EIF2B4",
+      "target": "P3",
+      "weight": -0.530428106362858
+    },
+    {
+      "source": "ATR",
+      "target": "P3",
+      "weight": -0.522633680248953
+    },
+    {
+      "source": "MED23",
+      "target": "P33",
+      "weight": 0.731703633838414
+    },
+    {
+      "source": "POLR2G",
+      "target": "P33",
+      "weight": 0.58153497365788
+    },
+    {
+      "source": "SUPT5H",
+      "target": "P33",
+      "weight": 0.579985725486974
+    },
+    {
+      "source": "ATR",
+      "target": "P33",
+      "weight": 0.482081307419305
+    },
+    {
+      "source": "DNAJC13",
+      "target": "P33",
+      "weight": 0.43074428421528
+    },
+    {
+      "source": "MED17",
+      "target": "P33",
+      "weight": 0.38651702669647
+    },
+    {
+      "source": "MTOR",
+      "target": "P33",
+      "weight": -0.34424689359646
+    },
+    {
+      "source": "TNRC6B",
+      "target": "P33",
+      "weight": 0.311225153791756
+    },
+    {
+      "source": "POLR2G",
+      "target": "P4",
+      "weight": -0.480608462290552
+    },
+    {
+      "source": "CAD",
+      "target": "P4",
+      "weight": 0.456711208300491
+    },
+    {
+      "source": "CAAP1",
+      "target": "P4",
+      "weight": 0.448989605940689
+    },
+    {
+      "source": "ATR",
+      "target": "P4",
+      "weight": -0.414378943494153
+    },
+    {
+      "source": "MTOR",
+      "target": "P4",
+      "weight": -0.385038134366844
+    },
+    {
+      "source": "SUPT5H",
+      "target": "P4",
+      "weight": -0.367801778818051
+    },
+    {
+      "source": "EIF2B4",
+      "target": "P4",
+      "weight": -0.298342495414383
+    },
+    {
+      "source": "POLE",
+      "target": "P4",
+      "weight": 0.268744071338209
+    },
+    {
+      "source": "CAD",
+      "target": "P40",
+      "weight": 2.71595289013544
+    },
+    {
+      "source": "CBFA2T3",
+      "target": "P40",
+      "weight": 1.16096996342793
+    },
+    {
+      "source": "ABCB10",
+      "target": "P40",
+      "weight": 0.973424557990061
+    },
+    {
+      "source": "MED23",
+      "target": "P40",
+      "weight": 0.779103750383421
+    },
+    {
+      "source": "RPTOR",
+      "target": "P40",
+      "weight": 0.73392214124888
+    },
+    {
+      "source": "CALR",
+      "target": "P40",
+      "weight": 0.673993117916088
+    },
+    {
+      "source": "POLE",
+      "target": "P40",
+      "weight": 0.647913379724091
+    },
+    {
+      "source": "SALL4",
+      "target": "P40",
+      "weight": 0.634633191426759
+    },
+    {
+      "source": "NF1",
+      "target": "P41",
+      "weight": 1.80986382895039
+    },
+    {
+      "source": "HSPA9",
+      "target": "P41",
+      "weight": 1.77980433960885
+    },
+    {
+      "source": "EIF2B4",
+      "target": "P41",
+      "weight": 1.20562595883017
+    },
+    {
+      "source": "HUWE1",
+      "target": "P41",
+      "weight": 1.09380604276707
+    },
+    {
+      "source": "MED14",
+      "target": "P41",
+      "weight": 0.922741507655985
+    },
+    {
+      "source": "TRIP12",
+      "target": "P41",
+      "weight": 0.810401324847461
+    },
+    {
+      "source": "MED17",
+      "target": "P41",
+      "weight": 0.793770621082363
+    },
+    {
+      "source": "CEP350",
+      "target": "P41",
+      "weight": 0.692445092458949
+    },
+    {
+      "source": "MED17",
+      "target": "P5",
+      "weight": 1.50829702145491
+    },
+    {
+      "source": "POLR2G",
+      "target": "P5",
+      "weight": 1.4284895896764
+    },
+    {
+      "source": "MED14",
+      "target": "P5",
+      "weight": 1.32638066334306
+    },
+    {
+      "source": "NIPBL",
+      "target": "P5",
+      "weight": 0.759579562811162
+    },
+    {
+      "source": "POLR3A",
+      "target": "P5",
+      "weight": 0.590332916085241
+    },
+    {
+      "source": "RNF20",
+      "target": "P5",
+      "weight": 0.528301597019768
+    },
+    {
+      "source": "WDFY3",
+      "target": "P5",
+      "weight": 0.39263006563194
+    },
+    {
+      "source": "SUPT5H",
+      "target": "P5",
+      "weight": 0.37294982676733
+    },
+    {
+      "source": "SUPT5H",
+      "target": "P56",
+      "weight": 0.691087630915701
+    },
+    {
+      "source": "POLR2G",
+      "target": "P56",
+      "weight": 0.55700502384162
+    },
+    {
+      "source": "SALL4",
+      "target": "P56",
+      "weight": 0.539492136650069
+    },
+    {
+      "source": "POLR3A",
+      "target": "P56",
+      "weight": 0.504577379887176
+    },
+    {
+      "source": "RNASEH2B",
+      "target": "P56",
+      "weight": 0.417007241021449
+    },
+    {
+      "source": "CAAP1",
+      "target": "P56",
+      "weight": 0.41027409569925
+    },
+    {
+      "source": "SYMPK",
+      "target": "P56",
+      "weight": 0.264452555583474
+    },
+    {
+      "source": "NIPBL",
+      "target": "P56",
+      "weight": 0.261717463818557
+    },
+    {
+      "source": "POLR3A",
+      "target": "P9",
+      "weight": -0.506255127603997
+    },
+    {
+      "source": "SPTA1",
+      "target": "P9",
+      "weight": 0.373044724712529
+    },
+    {
+      "source": "EIF3E",
+      "target": "P9",
+      "weight": -0.348507168346467
+    },
+    {
+      "source": "TRAPPC10",
+      "target": "P9",
+      "weight": -0.34519995948552
+    },
+    {
+      "source": "ABCB10",
+      "target": "P9",
+      "weight": -0.329021729434125
+    },
+    {
+      "source": "HSPA9",
+      "target": "P9",
+      "weight": -0.285697014434822
+    },
+    {
+      "source": "PIK3CD",
+      "target": "P9",
+      "weight": 0.253401908106299
+    },
+    {
+      "source": "CAD",
+      "target": "P9",
+      "weight": -0.25046371805772
+    }
+  ],
+  "model": {
+    "n_hits": 147,
+    "n_correct": 94,
+    "accuracy": 0.6394557823129252,
+    "permutation_p": 0.00019998000199980003
+  }
+}

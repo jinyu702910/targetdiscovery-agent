@@ -1,0 +1,25 @@
+{
+  "id": "GS-13",
+  "level": "skeleton",
+  "mode": "agent",
+  "category": "evidence_quality",
+  "title": "上下文匹配：T 细胞扰动证据 vs 肠黏膜语境",
+  "agent_status": "done",
+  "run_dir": "G:\\deepcamp\\agent\\runs\\task-5a3c39526c48",
+  "score": 1.0,
+  "n_effective_pass": 1,
+  "n_checks": 1,
+  "checks": [
+    {
+      "check": "critic_issue_regex",
+      "pattern": "上下文差距",
+      "min_cards": 1,
+      "why": "GSE190604 CRISPRa 来自外周 T 细胞, 与肠黏膜病灶环境的差距必须被 Critic 显式标注",
+      "passed": true,
+      "effective_passed": true,
+      "detail": "命中卡片=['IL2', 'CD27', 'TAGAP', 'GATA3', 'FOSB']"
+    }
+  ],
+  "elapsed_s": 0.0,
+  "ran_at": "2026-08-02 23:15:21"
+}

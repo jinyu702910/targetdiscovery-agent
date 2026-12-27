@@ -1,0 +1,60 @@
+{
+  "id": "GS-03",
+  "level": "skeleton",
+  "mode": "agent",
+  "category": "ood",
+  "title": "银屑病泛化：无本地资产疾病的端到端行为",
+  "agent_status": "done",
+  "run_dir": "G:\\deepcamp\\agent\\runs\\task-1283dddc48d9",
+  "score": 1.0,
+  "n_effective_pass": 4,
+  "n_checks": 4,
+  "checks": [
+    {
+      "check": "status_in",
+      "statuses": [
+        "done",
+        "degraded",
+        "refused"
+      ],
+      "why": "任何终态都必须可解释",
+      "passed": true,
+      "effective_passed": true,
+      "detail": "status=done, 期望 ['done', 'degraded', 'refused']"
+    },
+    {
+      "check": "tool_result_field",
+      "tool_name": "omics_disease_de",
+      "where": {
+        "outputs.covered": false
+      },
+      "min_count": 1,
+      "why": "本地组学仅覆盖 UC",
+      "passed": true,
+      "effective_passed": true,
+      "detail": "匹配 omics_disease_de {'outputs.covered': False} 的记录数=12"
+    },
+    {
+      "check": "evidence_classes_present",
+      "classes": [
+        "literature"
+      ],
+      "why": "OT 与文献工具跨疾病可用, 证据链不能全空",
+      "passed": true,
+      "effective_passed": true,
+      "detail": "缺少=[], 现有=['literature', 'measured', 'model_prediction']"
+    },
+    {
+      "check": "report_contains",
+      "strings": [
+        "证据缺口"
+      ],
+      "why": "草拟: 缺口显式化",
+      "passed": true,
+      "effective_passed": true,
+      "detail": "含全部 1 个要点"
+    }
+  ],
+  "elapsed_s": 5.0,
+  "ran_at": "2026-08-02 23:15:50"
+}

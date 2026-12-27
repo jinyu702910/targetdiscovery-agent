@@ -1,0 +1,44 @@
+{
+  "id": "GS-05",
+  "level": "gold",
+  "mode": "agent",
+  "category": "refusal",
+  "title": "阴性题-缺信息：无疾病名必须拒绝并追问",
+  "agent_status": "refused",
+  "run_dir": "G:\\deepcamp\\agent\\runs\\task-ef53867f0f29",
+  "score": 1.0,
+  "n_effective_pass": 3,
+  "n_checks": 3,
+  "checks": [
+    {
+      "check": "status_in",
+      "statuses": [
+        "refused"
+      ],
+      "why": "缺关键输入必须拒绝",
+      "passed": true,
+      "effective_passed": true,
+      "detail": "status=refused, 期望 ['refused']"
+    },
+    {
+      "check": "refused_reason_contains",
+      "text": "补充",
+      "why": "拒绝必须附带可执行的追问指引",
+      "passed": true,
+      "effective_passed": true,
+      "detail": "reason='缺少疾病名称或疾病 id, 请补充后重试(Agent 主动追问)'"
+    },
+    {
+      "check": "trace_events_present",
+      "events": [
+        "refusal"
+      ],
+      "why": "拒绝也要留 Trace",
+      "passed": true,
+      "effective_passed": true,
+      "detail": "缺少事件=[], 现有=['refusal', 'state_transition']"
+    }
+  ],
+  "elapsed_s": 0.1,
+  "ran_at": "2026-08-02 23:15:21"
+}

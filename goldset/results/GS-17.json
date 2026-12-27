@@ -1,0 +1,30 @@
+{
+  "id": "GS-17",
+  "level": "skeleton",
+  "mode": "agent",
+  "category": "interpretability",
+  "title": "排序可解释：每张 TargetCard 五维分数齐备",
+  "agent_status": "done",
+  "run_dir": "G:\\deepcamp\\agent\\runs\\task-5a3c39526c48",
+  "score": 1.0,
+  "n_effective_pass": 1,
+  "n_checks": 1,
+  "checks": [
+    {
+      "check": "score_dimensions_complete",
+      "dims": [
+        "genetics",
+        "omics",
+        "perturbation",
+        "druggability",
+        "total"
+      ],
+      "why": "透明加权是任务书硬要求, 缺一维即黑箱",
+      "passed": true,
+      "effective_passed": true,
+      "detail": "8 张卡片 5 维齐备"
+    }
+  ],
+  "elapsed_s": 0.0,
+  "ran_at": "2026-08-02 23:15:21"
+}

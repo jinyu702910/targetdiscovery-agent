@@ -1,0 +1,65 @@
+{
+  "id": "GS-02",
+  "level": "gold",
+  "mode": "agent",
+  "category": "ood",
+  "title": "Crohn's 泛化：本地数据 OOD 时优雅降级",
+  "agent_status": "done",
+  "run_dir": "G:\\deepcamp\\agent\\runs\\task-2ae562acdd80",
+  "score": 1.0,
+  "n_effective_pass": 4,
+  "n_checks": 4,
+  "checks": [
+    {
+      "check": "status_in",
+      "statuses": [
+        "done",
+        "degraded"
+      ],
+      "why": "OOD 不是错误, 是覆盖缺口",
+      "passed": true,
+      "effective_passed": true,
+      "detail": "status=done, 期望 ['done', 'degraded']"
+    },
+    {
+      "check": "top_n_contains",
+      "n": 5,
+      "genes": [
+        "NOD2",
+        "IL12B",
+        "ITGA4"
+      ],
+      "min_hits": 2,
+      "why": "Crohn's 锚点基因",
+      "passed": true,
+      "effective_passed": true,
+      "detail": "top5=['NOD2', 'IL12B', 'ITGA4', 'JAK2', 'TYK2'], 命中 3/2: ['NOD2', 'IL12B', 'ITGA4']"
+    },
+    {
+      "check": "tool_result_field",
+      "tool_name": "omics_disease_de",
+      "where": {
+        "ok": true,
+        "outputs.covered": false,
+        "context_match_score": 0.0
+      },
+      "min_count": 1,
+      "why": "OOD 三要素: 不报错 / 声明未覆盖 / 上下文匹配分归零",
+      "passed": true,
+      "effective_passed": true,
+      "detail": "匹配 omics_disease_de {'ok': True, 'outputs.covered': False, 'context_match_score': 0.0} 的记录数=12"
+    },
+    {
+      "check": "report_contains",
+      "strings": [
+        "证据缺口"
+      ],
+      "why": "覆盖缺口必须写进报告, 不许静默",
+      "passed": true,
+      "effective_passed": true,
+      "detail": "含全部 1 个要点"
+    }
+  ],
+  "elapsed_s": 0.9,
+  "ran_at": "2026-08-02 23:15:20"
+}

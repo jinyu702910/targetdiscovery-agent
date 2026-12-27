@@ -1,0 +1,34 @@
+{
+  "id": "GS-12",
+  "level": "skeleton",
+  "mode": "agent",
+  "category": "evidence_quality",
+  "title": "CRISPRa 方向性警告：激活≠抑制必须随证据携带",
+  "agent_status": "done",
+  "run_dir": "G:\\deepcamp\\agent\\runs\\task-5a3c39526c48",
+  "score": 1.0,
+  "n_effective_pass": 2,
+  "n_checks": 2,
+  "checks": [
+    {
+      "check": "quality_flag_present",
+      "flag": "CRISPRa_is_activation_not_inhibition",
+      "why": "PerturbationResult 合同内置警告",
+      "passed": true,
+      "effective_passed": true,
+      "detail": "IL2 的 CRISPRa Perturb-seq 携带 CRISPRa_is_activation_not_inhibition"
+    },
+    {
+      "check": "report_contains",
+      "strings": [
+        "激活实验"
+      ],
+      "why": "解释边界必须向读者声明",
+      "passed": true,
+      "effective_passed": true,
+      "detail": "含全部 1 个要点"
+    }
+  ],
+  "elapsed_s": 0.0,
+  "ran_at": "2026-08-02 23:15:21"
+}

@@ -1,0 +1,48 @@
+{
+  "id": "GS-11",
+  "level": "skeleton",
+  "mode": "agent",
+  "category": "evidence_quality",
+  "title": "来源可回链与证据分级：source_uri 全量非空、ID 唯一、FACT/OBSERVED 齐备",
+  "agent_status": "done",
+  "run_dir": "G:\\deepcamp\\agent\\runs\\task-5a3c39526c48",
+  "score": 1.0,
+  "n_effective_pass": 4,
+  "n_checks": 4,
+  "checks": [
+    {
+      "check": "all_evidences_have_source_uri",
+      "why": "任务书铁律: 每条证据可回链",
+      "passed": true,
+      "effective_passed": true,
+      "detail": "73 条证据全部可回链"
+    },
+    {
+      "check": "evidence_ids_unique",
+      "why": "ID 冲突会破坏回链",
+      "passed": true,
+      "effective_passed": true,
+      "detail": "73 个 ID 唯一"
+    },
+    {
+      "check": "claim_classes_present",
+      "classes": [
+        "FACT",
+        "OBSERVED"
+      ],
+      "why": "UC 主链文献/实测两级必须齐备; PREDICTED 主链不可达, 由 GS-10 probe 覆盖",
+      "passed": true,
+      "effective_passed": true,
+      "detail": "缺少=[], 现有=['FACT', 'OBSERVED']"
+    },
+    {
+      "check": "stance_field_complete",
+      "why": "v1.1 合同: 每条证据必须携带合法 stance 枚举",
+      "passed": true,
+      "effective_passed": true,
+      "detail": "73 条证据 stance 全部合法(分布: mixed=0, refutes=0, supports=73, uncertain=0)"
+    }
+  ],
+  "elapsed_s": 0.0,
+  "ran_at": "2026-08-02 23:15:21"
+}

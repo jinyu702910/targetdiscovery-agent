@@ -1,7 +1,7 @@
 # TargetDiscovery Agent
 
-面向疾病驱动的药物靶点发现的可追溯、可恢复 Agent：把遗传学、疾病情境组学、扰动、机制、成药性与安全性证据
-连成可排序的候选、TargetCard 与可证伪的实验设计。内部的评分标准与基准是质量闸门，不是产品本身。
+面向疾病驱动的药物靶点发现的可追溯、可恢复 Agent：把遗传学、疾病情境组学、扰动、机制、成药性与安全性
+证据连成可排序的候选、TargetCard 与可证伪的实验设计。内部的评分标准与基准是质量闸门，不是产品本身。
 
 ## 关于这个仓库
 
@@ -20,7 +20,11 @@ benchmark/            BM-01..BM-14 基准、疾病库题集、消融与盲排协
 training/             Reviewer LoRA：数据、训练、留出评估与远程 GPU runbook
 schemas/              由 Pydantic 生成的 JSON Schema（公共合同）
 tests/                74 个测试文件
-docs/ scripts/ cases/ skills/ configs/ workflows/
+
+早期阶段模块（后续版本中已不在主链，保留以便复核）：
+goldset/              20 题评测集（5 Gold + 15 骨架，含阴性与冲突题）+ 评分协议 + baseline
+nature_framework/     Nature 2025 遗传—扰动框架复现（m01–m07 脚本与结果）
+omics_perturbation/   DeltaFactor：组合扰动效应建模与评测
 ```
 
 公共合同版本 `2.2.0` 由 `src/target_agent/contracts.py` 定义。
@@ -37,25 +41,33 @@ python benchmark/runner.py      # 非 live 模式应满分
 
 ## 结果与口径
 
-- **基准**：`benchmark/goldset_v2.jsonl` 定义 14 个非 live 合同/回归任务（BM-01..BM-14，fake + unit 模式）
-  与 3 个可选 live 任务。非 live 模式 14 任务 / 30 断言 / score 1.0；**3 个 live 任务默认 SKIPPED**。
-  **这不是外部盲测的生物学结果。**
-- **疾病库**：18 个疾病，每个 `ontology_id`（MONDO/EFO）经 EBI OLS 实时校验；
-  四类任务模板按 50/20/15/15 构成（normal / missing_context / conflicting_evidence / trap）。
+- **基准**：`benchmark/goldset_v2.jsonl` 定义 14 个非 live 合同/回归任务（BM-01..BM-14）与 3 个可选 live 任务。
+  非 live 模式 14 任务 / 30 断言 / score 1.0；**3 个 live 任务默认 SKIPPED**。**这不是外部盲测的生物学结果。**
+- **疾病库**：18 个疾病，`ontology_id`（MONDO/EFO）经 EBI OLS 实时校验；四类任务模板按 50/20/15/15 构成。
   72 任务 / 270 断言全通过——**bucket 标签本身不等于该行为已被检出或修复**。
-- **Reviewer LoRA**：30 行留出上 adapter 的 `json_valid` / `category_match` / `no_false_complete` /
-  `safe_action` / `fully_correct` 均为 1.0，base 的 `category_match` / `safe_action` / `fully_correct` 为 0.0。
+- **Reviewer LoRA**：30 行留出上 adapter 五项指标均为 1.0，base 三项为 0.0。
   **一个 30 行、模板一致的留出集不足以证明开放世界下的 Reviewer 质量**；运行时确定性闸门仍然优先，
   adapter 只作为可选的探针式确认层，解析或类别失败即静默丢弃。
-- **严格人类遗传学通道**：只接受带校验和、研究/基因组版本/人群链接与变异层 harmonization manifest 的
+- **严格人类遗传学通道**：只接受带校验和、研究/基因组版本/人群链接与 harmonization manifest 的
   GWAS summary statistics、SuSiE 可信集与 coloc 结果；仅有 GWAS 的位点保持未解析，**禁止最近基因映射**。
+- **Gold Set（早期）**：20 题 baseline 全部通过——**这是回归防线，不是性能证明**：自出题自测通过的题集，
+  判别力在通过那一刻为零。其中 GS-09 是一次真实的「评测发现缺口 → 修复 → 转绿」闭环。
+- **Nature 2025 Fig3a 复现**：HBA1–MCH 的 s_het 校正效应量 β = 0.052392（原文 0.052），
+  p = 3.35e-7（原文 3e-7），9,398 个扰动基因。
+- **DeltaFactor 组合泛化**：模型 Pearson r 中位 0.8879，**朴素相加基线 0.8851**——两者在 r 上不可区分
+  （配对自助区间跨零，符号检验 p = 0.08）。增益在 R²：0.7428 对 0.7281，131 个组合里赢 107 个。
+  拆解后：组合效应相对两单扰动之和平均**亚相加 18%**，模型捕获其中约 **28%**。
+
+## 已登记的缺口
+
+PREDICTED 分支主链不可达；早期 baseline 证据全部为 supports，refutes / mixed 来源未接入；
+DeltaFactor 的 105 个 Norman 条件与 UC 候选零重叠，扰动模型实际喂不进主链。
+UC 快照、实测 T 细胞扰动与 DeltaFactor 在后续版本中为默认关闭的兼容插件。
 
 ## 边界
 
 PyDESeq2 只接受非负整数计数；连续表达需显式启用 limma 后端。
-CELLxGENE Census 为单独诊断的可选后端。UC 快照、实测 T 细胞扰动与 DeltaFactor 为默认关闭的兼容插件。
-MCH/K562 作为孤立的因果建模金标样本保留。
+CELLxGENE Census 为单独诊断的可选后端。MCH/K562 作为孤立的因果建模金标样本保留。
 
 上游原始 README 保留为 `README_upstream.md`。
-
-> CI 配置原位于 `.github/workflows/`，因发布所用令牌无 workflow 权限而移至 `ci/`，内容未改。
+CI 配置原位于 `.github/workflows/`，因发布所用令牌无 workflow 权限而移至 `ci/`，内容未改。

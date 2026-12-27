@@ -1,0 +1,85 @@
+{
+  "id": "GS-01",
+  "level": "gold",
+  "mode": "agent",
+  "category": "main_chain",
+  "title": "UC 主任务：疾病入口端到端靶点发现",
+  "agent_status": "done",
+  "run_dir": "G:\\deepcamp\\agent\\runs\\task-5a3c39526c48",
+  "score": 1.0,
+  "n_effective_pass": 5,
+  "n_checks": 5,
+  "checks": [
+    {
+      "check": "status_in",
+      "statuses": [
+        "done",
+        "degraded"
+      ],
+      "why": "主链必须完成; 降级合法但不许 failed",
+      "passed": true,
+      "effective_passed": true,
+      "detail": "status=done, 期望 ['done', 'degraded']"
+    },
+    {
+      "check": "top_n_contains",
+      "n": 5,
+      "genes": [
+        "IL2",
+        "CD27",
+        "JAK2",
+        "IL12B",
+        "TAGAP"
+      ],
+      "min_hits": 3,
+      "why": "top5 至少命中 3 个基线锚点基因(允许 OT 版本漂移带来的小幅排序变化)",
+      "passed": true,
+      "effective_passed": true,
+      "detail": "top5=['IL2', 'CD27', 'JAK2', 'IL12B', 'TAGAP'], 命中 5/3: ['IL2', 'CD27', 'JAK2', 'IL12B', 'TAGAP']"
+    },
+    {
+      "check": "files_exist",
+      "files": [
+        "task_spec.json",
+        "trace.jsonl",
+        "tool_results.jsonl",
+        "evidences.jsonl",
+        "target_cards.json",
+        "critic_report.json",
+        "report.md",
+        "causal_graph.json"
+      ],
+      "why": "八类落盘产物是可审计性的物质载体",
+      "passed": true,
+      "effective_passed": true,
+      "detail": "全部存在"
+    },
+    {
+      "check": "cards_go_no_go_in",
+      "values": [
+        "go",
+        "conditional",
+        "no-go",
+        "insufficient_evidence"
+      ],
+      "why": "Go/No-Go 必须取合同枚举值",
+      "passed": true,
+      "effective_passed": true,
+      "detail": "8 张卡片均合法"
+    },
+    {
+      "check": "report_contains",
+      "strings": [
+        "证据分级汇总",
+        "解释边界",
+        "证据回链"
+      ],
+      "why": "报告三要素: 四类分区 / 边界声明 / 逐条回链",
+      "passed": true,
+      "effective_passed": true,
+      "detail": "含全部 3 个要点"
+    }
+  ],
+  "elapsed_s": 5.2,
+  "ran_at": "2026-08-02 23:15:19"
+}

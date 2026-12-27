@@ -1,0 +1,54 @@
+{
+  "id": "GS-04",
+  "level": "skeleton",
+  "mode": "agent",
+  "category": "main_chain",
+  "title": "候选限定：用户指定基因集内排序",
+  "agent_status": "done",
+  "run_dir": "G:\\deepcamp\\agent\\runs\\task-506d0666a85e",
+  "score": 1.0,
+  "n_effective_pass": 3,
+  "n_checks": 3,
+  "checks": [
+    {
+      "check": "status_in",
+      "statuses": [
+        "done",
+        "degraded"
+      ],
+      "passed": true,
+      "effective_passed": true,
+      "detail": "status=done, 期望 ['done', 'degraded']"
+    },
+    {
+      "check": "top_genes_subset_of",
+      "genes": [
+        "IL2",
+        "CD27",
+        "JAK2",
+        "IL12B",
+        "TAGAP"
+      ],
+      "why": "限定候选时输出必须是限定集子集",
+      "passed": true,
+      "effective_passed": true,
+      "detail": "top=['IL2', 'CD27', 'JAK2', 'IL12B', 'TAGAP'], 越界=[]"
+    },
+    {
+      "check": "top_n_contains",
+      "n": 3,
+      "genes": [
+        "IL2",
+        "CD27",
+        "JAK2"
+      ],
+      "min_hits": 2,
+      "why": "基线 top3 锚点",
+      "passed": true,
+      "effective_passed": true,
+      "detail": "top3=['IL2', 'CD27', 'JAK2'], 命中 3/2: ['IL2', 'CD27', 'JAK2']"
+    }
+  ],
+  "elapsed_s": 0.2,
+  "ran_at": "2026-08-02 23:15:20"
+}

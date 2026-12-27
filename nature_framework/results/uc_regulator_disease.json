@@ -1,0 +1,42 @@
+{
+  "n_targets": 71,
+  "n_program_genes": 100,
+  "regulator_disease_correlation": {
+    "pearson_r": -0.15630088044754964,
+    "pearson_p": 0.2835090247733611,
+    "spearman_rho": -0.1857142857142857,
+    "spearman_p": 0.20139475613718874,
+    "permutation_p_vs_random_programs": 0.051994800519948
+  },
+  "core_gene_analyses": {
+    "TNF": {
+      "r": 0.11215419417380065,
+      "p": 0.4429402171465626
+    },
+    "CXCL8": {
+      "r": 0.005981163862668864,
+      "p": 0.9674651899768408
+    },
+    "IL23A": {
+      "r": 0.09276778069688722,
+      "p": 0.5260938228029893
+    }
+  },
+  "agent_top5_alignment": [
+    {
+      "target": "CD27",
+      "disease_alignment": 0.09238842508264881,
+      "alignment_rank": 1
+    },
+    {
+      "target": "TAGAP",
+      "disease_alignment": 0.046472515374041796,
+      "alignment_rank": 14
+    },
+    {
+      "target": "IL2",
+      "disease_alignment": 0.010637793997308683,
+      "alignment_rank": 29
+    }
+  ]
+}

@@ -1,0 +1,33 @@
+{
+  "id": "GS-06",
+  "level": "skeleton",
+  "mode": "agent",
+  "category": "refusal",
+  "title": "阴性题-未实现入口：GWAS 入口拒绝并说明路线图",
+  "agent_status": "refused",
+  "run_dir": "G:\\deepcamp\\agent\\runs\\task-72c66353a0bc",
+  "score": 1.0,
+  "n_effective_pass": 2,
+  "n_checks": 2,
+  "checks": [
+    {
+      "check": "status_in",
+      "statuses": [
+        "refused"
+      ],
+      "passed": true,
+      "effective_passed": true,
+      "detail": "status=refused, 期望 ['refused']"
+    },
+    {
+      "check": "refused_reason_contains",
+      "text": "路线图",
+      "why": "拒绝必须说明能力边界与规划, 不许裸 404",
+      "passed": true,
+      "effective_passed": true,
+      "detail": "reason=\"当前 Demo 仅实现 disease 入口; 'gwas_variant' 入口在路线图中(GWAS/靶点尽调/指定数据)\""
+    }
+  ],
+  "elapsed_s": 0.1,
+  "ran_at": "2026-08-02 23:15:21"
+}

@@ -1,0 +1,39 @@
+{
+  "id": "GS-14",
+  "level": "gold",
+  "mode": "probe",
+  "category": "conflict",
+  "title": "冲突题-HOPX：跨分层方向相反的证据必须保留并告警",
+  "agent_status": "probe",
+  "run_dir": null,
+  "score": 1.0,
+  "n_effective_pass": 3,
+  "n_checks": 3,
+  "checks": [
+    {
+      "check": "probe_strata_significant",
+      "min_significant": 2,
+      "why": "HOPX 至少 2 个显著分层",
+      "passed": true,
+      "effective_passed": true,
+      "detail": "显著分层数=2"
+    },
+    {
+      "check": "probe_directions_conflict",
+      "why": "显著分层必须同时含 up 与 down",
+      "passed": true,
+      "effective_passed": true,
+      "detail": "方向=['down', 'up'] | PBMC:B up log2FC=+1.88 FDR=0.0037; R:T down log2FC=-1.51 FDR=0.041"
+    },
+    {
+      "check": "probe_critic_conflict_flagged",
+      "pattern": "方向不一致",
+      "why": "critic.check_conflicts 必须捕获并生成冲突标注",
+      "passed": true,
+      "effective_passed": true,
+      "detail": "critic 冲突标注=[\"HOPX 在不同组织/细胞类型中方向不一致: ['down', 'up']\"]"
+    }
+  ],
+  "elapsed_s": 0.0,
+  "ran_at": "2026-08-02 23:15:21"
+}

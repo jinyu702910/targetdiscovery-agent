@@ -1,0 +1,30 @@
+{
+  "id": "GS-15",
+  "level": "skeleton",
+  "mode": "agent",
+  "category": "conflict",
+  "title": "诚实边界：五条解释边界声明随报告携带",
+  "agent_status": "done",
+  "run_dir": "G:\\deepcamp\\agent\\runs\\task-5a3c39526c48",
+  "score": 1.0,
+  "n_effective_pass": 1,
+  "n_checks": 1,
+  "checks": [
+    {
+      "check": "report_contains",
+      "strings": [
+        "CRISPRa 为激活实验",
+        "未校正全部临床协变量",
+        "Norman K562",
+        "数据库聚合分",
+        "不是成功概率"
+      ],
+      "why": "解释边界五条(CRISPRa 方向/组学相关性/预测外推/OT 聚合分/分数非概率)缺一不可",
+      "passed": true,
+      "effective_passed": true,
+      "detail": "含全部 5 个要点"
+    }
+  ],
+  "elapsed_s": 0.0,
+  "ran_at": "2026-08-02 23:15:21"
+}
