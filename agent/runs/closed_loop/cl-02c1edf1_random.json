@@ -1,0 +1,65 @@
+{
+  "run_id": "cl-02c1edf1",
+  "dataset": "IL2",
+  "proposer": "random",
+  "rounds": 3,
+  "batch": 16,
+  "seed": 3,
+  "task": "identify genes that regulate the production of Interleukin-2 (IL-2)",
+  "measurement": "the log fold change in Interleukin-2 (IL-2) normalized read counts",
+  "n_universe": 18939,
+  "n_hit_genes": 654,
+  "per_round": [
+    {
+      "round": 1,
+      "rationale": "uniform random baseline",
+      "n_proposed": 16,
+      "n_rejected": 2,
+      "rejects": [
+        "C9ORF135: 非合法 HGNC 符号或不在筛选宇宙内",
+        "审查后不足 16 个, 随机补充 1 个"
+      ],
+      "n_hits": 0,
+      "hits": [],
+      "cum_hits": 0
+    },
+    {
+      "round": 2,
+      "rationale": "uniform random baseline",
+      "n_proposed": 16,
+      "n_rejected": 2,
+      "rejects": [
+        "C6ORF89: 非合法 HGNC 符号或不在筛选宇宙内",
+        "审查后不足 16 个, 随机补充 1 个"
+      ],
+      "n_hits": 1,
+      "hits": [
+        "PSMD7"
+      ],
+      "cum_hits": 1
+    },
+    {
+      "round": 3,
+      "rationale": "uniform random baseline",
+      "n_proposed": 16,
+      "n_rejected": 0,
+      "rejects": [],
+      "n_hits": 1,
+      "hits": [
+        "ATG101"
+      ],
+      "cum_hits": 2
+    }
+  ],
+  "cum_hits": [
+    0,
+    1,
+    2
+  ],
+  "random_expectation_cum_hits": [
+    0.6,
+    1.1,
+    1.7
+  ],
+  "created_at": "2026-08-02T16:00:27"
+}

@@ -1,0 +1,111 @@
+{
+  "run_id": "cl-4169513d",
+  "dataset": "IL2",
+  "proposer": "llm",
+  "rounds": 5,
+  "batch": 32,
+  "seed": 7,
+  "task": "identify genes that regulate the production of Interleukin-2 (IL-2)",
+  "measurement": "the log fold change in Interleukin-2 (IL-2) normalized read counts",
+  "n_universe": 18939,
+  "n_hit_genes": 654,
+  "per_round": [
+    {
+      "round": 1,
+      "rationale": "LLM_API_KEY 未配置, 降级: top CRISPRa |alignment| priors for 32 genes, random fill for 0",
+      "n_proposed": 32,
+      "n_rejected": 0,
+      "rejects": [],
+      "n_hits": 5,
+      "hits": [
+        "CD2",
+        "CD247",
+        "LCP2",
+        "MAP4K1",
+        "VAV1"
+      ],
+      "cum_hits": 5
+    },
+    {
+      "round": 2,
+      "rationale": "LLM_API_KEY 未配置, 降级: top CRISPRa |alignment| priors for 32 genes, random fill for 0",
+      "n_proposed": 32,
+      "n_rejected": 0,
+      "rejects": [],
+      "n_hits": 7,
+      "hits": [
+        "DEF6",
+        "EMP3",
+        "IL2",
+        "IL2RB",
+        "IL2RG",
+        "PRKD2",
+        "RAC2"
+      ],
+      "cum_hits": 12
+    },
+    {
+      "round": 3,
+      "rationale": "LLM_API_KEY 未配置, 降级: top CRISPRa |alignment| priors for 7 genes, random fill for 25",
+      "n_proposed": 32,
+      "n_rejected": 3,
+      "rejects": [
+        "C1ORF27: 非合法 HGNC 符号或不在筛选宇宙内",
+        "C3ORF62: 非合法 HGNC 符号或不在筛选宇宙内",
+        "审查后不足 32 个, 随机补充 2 个"
+      ],
+      "n_hits": 4,
+      "hits": [
+        "BOP1",
+        "CD28",
+        "LAT",
+        "TRIM21"
+      ],
+      "cum_hits": 16
+    },
+    {
+      "round": 4,
+      "rationale": "LLM_API_KEY 未配置, 降级: top CRISPRa |alignment| priors for 0 genes, random fill for 32",
+      "n_proposed": 32,
+      "n_rejected": 3,
+      "rejects": [
+        "C5ORF47: 非合法 HGNC 符号或不在筛选宇宙内",
+        "C20ORF202: 非合法 HGNC 符号或不在筛选宇宙内",
+        "审查后不足 32 个, 随机补充 2 个"
+      ],
+      "n_hits": 1,
+      "hits": [
+        "PEPD"
+      ],
+      "cum_hits": 17
+    },
+    {
+      "round": 5,
+      "rationale": "LLM_API_KEY 未配置, 降级: top CRISPRa |alignment| priors for 0 genes, random fill for 32",
+      "n_proposed": 32,
+      "n_rejected": 2,
+      "rejects": [
+        "C2ORF48: 非合法 HGNC 符号或不在筛选宇宙内",
+        "审查后不足 32 个, 随机补充 1 个"
+      ],
+      "n_hits": 0,
+      "hits": [],
+      "cum_hits": 17
+    }
+  ],
+  "cum_hits": [
+    5,
+    12,
+    16,
+    17,
+    17
+  ],
+  "random_expectation_cum_hits": [
+    1.1,
+    2.2,
+    3.3,
+    4.4,
+    5.5
+  ],
+  "created_at": "2026-08-02T14:36:18"
+}

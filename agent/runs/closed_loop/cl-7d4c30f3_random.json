@@ -1,0 +1,101 @@
+{
+  "run_id": "cl-7d4c30f3",
+  "dataset": "IL2",
+  "proposer": "random",
+  "rounds": 5,
+  "batch": 32,
+  "seed": 7,
+  "task": "identify genes that regulate the production of Interleukin-2 (IL-2)",
+  "measurement": "the log fold change in Interleukin-2 (IL-2) normalized read counts",
+  "n_universe": 18939,
+  "n_hit_genes": 654,
+  "per_round": [
+    {
+      "round": 1,
+      "rationale": "uniform random baseline",
+      "n_proposed": 32,
+      "n_rejected": 3,
+      "rejects": [
+        "C1ORF198: 非合法 HGNC 符号或不在筛选宇宙内",
+        "C3ORF30: 非合法 HGNC 符号或不在筛选宇宙内",
+        "审查后不足 32 个, 随机补充 2 个"
+      ],
+      "n_hits": 2,
+      "hits": [
+        "BOD1L1",
+        "RPS14"
+      ],
+      "cum_hits": 2
+    },
+    {
+      "round": 2,
+      "rationale": "uniform random baseline",
+      "n_proposed": 32,
+      "n_rejected": 2,
+      "rejects": [
+        "C5ORF22: 非合法 HGNC 符号或不在筛选宇宙内",
+        "审查后不足 32 个, 随机补充 1 个"
+      ],
+      "n_hits": 0,
+      "hits": [],
+      "cum_hits": 2
+    },
+    {
+      "round": 3,
+      "rationale": "uniform random baseline",
+      "n_proposed": 32,
+      "n_rejected": 2,
+      "rejects": [
+        "C8ORF74: 非合法 HGNC 符号或不在筛选宇宙内",
+        "审查后不足 32 个, 随机补充 1 个"
+      ],
+      "n_hits": 0,
+      "hits": [],
+      "cum_hits": 2
+    },
+    {
+      "round": 4,
+      "rationale": "uniform random baseline",
+      "n_proposed": 32,
+      "n_rejected": 2,
+      "rejects": [
+        "C1ORF21: 非合法 HGNC 符号或不在筛选宇宙内",
+        "审查后不足 32 个, 随机补充 1 个"
+      ],
+      "n_hits": 1,
+      "hits": [
+        "FBL"
+      ],
+      "cum_hits": 3
+    },
+    {
+      "round": 5,
+      "rationale": "uniform random baseline",
+      "n_proposed": 32,
+      "n_rejected": 3,
+      "rejects": [
+        "C12ORF76: 非合法 HGNC 符号或不在筛选宇宙内",
+        "C4ORF3: 非合法 HGNC 符号或不在筛选宇宙内",
+        "审查后不足 32 个, 随机补充 2 个"
+      ],
+      "n_hits": 0,
+      "hits": [],
+      "cum_hits": 3
+    }
+  ],
+  "cum_hits": [
+    2,
+    2,
+    2,
+    3,
+    3
+  ],
+  "random_expectation_cum_hits": [
+    1.1,
+    2.2,
+    3.3,
+    4.4,
+    5.5
+  ],
+  "created_at": "2026-08-02T14:36:18"
+}
