@@ -1,0 +1,228 @@
+{
+  "$defs": {
+    "Evidence": {
+      "description": "一条可追溯证据。claim-source 一一对应。",
+      "properties": {
+        "evidence_id": {
+          "title": "Evidence Id",
+          "type": "string"
+        },
+        "evidence_class": {
+          "$ref": "#/$defs/EvidenceClass"
+        },
+        "claim": {
+          "title": "Claim",
+          "type": "string"
+        },
+        "source_uri": {
+          "title": "Source Uri",
+          "type": "string"
+        },
+        "gene_symbol": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Gene Symbol"
+        },
+        "disease": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Disease"
+        },
+        "stance": {
+          "default": "supports",
+          "enum": [
+            "supports",
+            "refutes",
+            "mixed",
+            "uncertain"
+          ],
+          "title": "Stance",
+          "type": "string"
+        },
+        "context": {
+          "additionalProperties": true,
+          "default": {},
+          "title": "Context",
+          "type": "object"
+        },
+        "effect": {
+          "additionalProperties": true,
+          "default": {},
+          "title": "Effect",
+          "type": "object"
+        },
+        "quality_flags": {
+          "default": [],
+          "items": {
+            "type": "string"
+          },
+          "title": "Quality Flags",
+          "type": "array"
+        },
+        "confidence": {
+          "default": "medium",
+          "enum": [
+            "high",
+            "medium",
+            "low"
+          ],
+          "title": "Confidence",
+          "type": "string"
+        },
+        "tool_run_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Tool Run Id"
+        },
+        "created_at": {
+          "title": "Created At",
+          "type": "string"
+        },
+        "contract_version": {
+          "default": "1.1.0",
+          "title": "Contract Version",
+          "type": "string"
+        }
+      },
+      "required": [
+        "evidence_class",
+        "claim",
+        "source_uri"
+      ],
+      "title": "Evidence",
+      "type": "object"
+    },
+    "EvidenceClass": {
+      "description": "证据等级: 决定一条 claim 能以多强的语气写进报告。",
+      "enum": [
+        "measured",
+        "literature",
+        "model_prediction",
+        "team_inference"
+      ],
+      "title": "EvidenceClass",
+      "type": "string"
+    }
+  },
+  "description": "任何工具调用的标准返回。失败也是一等公民, 不许抛裸异常给 Planner。",
+  "properties": {
+    "tool_run_id": {
+      "title": "Tool Run Id",
+      "type": "string"
+    },
+    "tool_name": {
+      "title": "Tool Name",
+      "type": "string"
+    },
+    "tool_version": {
+      "title": "Tool Version",
+      "type": "string"
+    },
+    "ok": {
+      "title": "Ok",
+      "type": "boolean"
+    },
+    "inputs": {
+      "additionalProperties": true,
+      "default": {},
+      "title": "Inputs",
+      "type": "object"
+    },
+    "outputs": {
+      "additionalProperties": true,
+      "default": {},
+      "title": "Outputs",
+      "type": "object"
+    },
+    "evidences": {
+      "default": [],
+      "items": {
+        "$ref": "#/$defs/Evidence"
+      },
+      "title": "Evidences",
+      "type": "array"
+    },
+    "error": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Error"
+    },
+    "elapsed_ms": {
+      "default": 0,
+      "title": "Elapsed Ms",
+      "type": "integer"
+    },
+    "cached": {
+      "default": false,
+      "title": "Cached",
+      "type": "boolean"
+    },
+    "quality_flags": {
+      "default": [],
+      "items": {
+        "type": "string"
+      },
+      "title": "Quality Flags",
+      "type": "array"
+    },
+    "context_match_score": {
+      "anyOf": [
+        {
+          "maximum": 1.0,
+          "minimum": 0.0,
+          "type": "number"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Context Match Score"
+    },
+    "created_at": {
+      "title": "Created At",
+      "type": "string"
+    },
+    "contract_version": {
+      "default": "1.1.0",
+      "title": "Contract Version",
+      "type": "string"
+    }
+  },
+  "required": [
+    "tool_name",
+    "tool_version",
+    "ok"
+  ],
+  "title": "ToolResult",
+  "type": "object",
+  "$id": "https://deepcamp.local/schemas/tool_result.schema.json"
+}

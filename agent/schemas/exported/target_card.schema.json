@@ -1,0 +1,356 @@
+{
+  "$defs": {
+    "DrugRoute": {
+      "properties": {
+        "has_known_drug": {
+          "default": false,
+          "title": "Has Known Drug",
+          "type": "boolean"
+        },
+        "drugs": {
+          "default": [],
+          "items": {
+            "type": "string"
+          },
+          "title": "Drugs",
+          "type": "array"
+        },
+        "max_clinical_phase": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Max Clinical Phase"
+        },
+        "modality_hint": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Modality Hint"
+        },
+        "safety_notes": {
+          "default": [],
+          "items": {
+            "type": "string"
+          },
+          "title": "Safety Notes",
+          "type": "array"
+        }
+      },
+      "title": "DrugRoute",
+      "type": "object"
+    },
+    "PerturbationResult": {
+      "description": "扰动结果(实测或预测)。CRISPRa 方向性警告内建。",
+      "properties": {
+        "gene_symbol": {
+          "title": "Gene Symbol",
+          "type": "string"
+        },
+        "kind": {
+          "enum": [
+            "observed",
+            "predicted"
+          ],
+          "title": "Kind",
+          "type": "string"
+        },
+        "assay": {
+          "title": "Assay",
+          "type": "string"
+        },
+        "direction": {
+          "enum": [
+            "up",
+            "down",
+            "unclear"
+          ],
+          "title": "Direction",
+          "type": "string"
+        },
+        "log2fc": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Log2Fc"
+        },
+        "ci95": {
+          "anyOf": [
+            {
+              "items": {
+                "type": "number"
+              },
+              "type": "array"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Ci95"
+        },
+        "fdr": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Fdr"
+        },
+        "pearson_r_benchmark": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Pearson R Benchmark"
+        },
+        "context": {
+          "additionalProperties": true,
+          "default": {},
+          "title": "Context",
+          "type": "object"
+        },
+        "source_uri": {
+          "title": "Source Uri",
+          "type": "string"
+        },
+        "quality_flags": {
+          "default": [],
+          "items": {
+            "type": "string"
+          },
+          "title": "Quality Flags",
+          "type": "array"
+        },
+        "contract_version": {
+          "default": "1.1.0",
+          "title": "Contract Version",
+          "type": "string"
+        }
+      },
+      "required": [
+        "gene_symbol",
+        "kind",
+        "assay",
+        "direction",
+        "source_uri"
+      ],
+      "title": "PerturbationResult",
+      "type": "object"
+    },
+    "ValidationPlan": {
+      "description": "钱可负责口径: 体外/动物验证路线。",
+      "properties": {
+        "in_vitro": {
+          "default": [],
+          "items": {
+            "type": "string"
+          },
+          "title": "In Vitro",
+          "type": "array"
+        },
+        "in_vivo": {
+          "default": [],
+          "items": {
+            "type": "string"
+          },
+          "title": "In Vivo",
+          "type": "array"
+        },
+        "key_readouts": {
+          "default": [],
+          "items": {
+            "type": "string"
+          },
+          "title": "Key Readouts",
+          "type": "array"
+        },
+        "go_no_go": {
+          "enum": [
+            "go",
+            "conditional",
+            "no-go",
+            "insufficient_evidence"
+          ],
+          "title": "Go No Go",
+          "type": "string"
+        },
+        "rationale": {
+          "default": "",
+          "title": "Rationale",
+          "type": "string"
+        }
+      },
+      "required": [
+        "go_no_go"
+      ],
+      "title": "ValidationPlan",
+      "type": "object"
+    }
+  },
+  "description": "候选靶点卡: 每个候选的最终交付物。",
+  "properties": {
+    "target_id": {
+      "title": "Target Id",
+      "type": "string"
+    },
+    "gene_symbol": {
+      "title": "Gene Symbol",
+      "type": "string"
+    },
+    "disease": {
+      "title": "Disease",
+      "type": "string"
+    },
+    "disease_id": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Disease Id"
+    },
+    "rank": {
+      "anyOf": [
+        {
+          "type": "integer"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Rank"
+    },
+    "priority_tier": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Priority Tier"
+    },
+    "scores": {
+      "additionalProperties": {
+        "type": "number"
+      },
+      "default": {},
+      "title": "Scores",
+      "type": "object"
+    },
+    "disease_context": {
+      "additionalProperties": true,
+      "default": {},
+      "title": "Disease Context",
+      "type": "object"
+    },
+    "perturbation": {
+      "default": [],
+      "items": {
+        "$ref": "#/$defs/PerturbationResult"
+      },
+      "title": "Perturbation",
+      "type": "array"
+    },
+    "drug_route": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/DrugRoute"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null
+    },
+    "validation_plan": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/ValidationPlan"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null
+    },
+    "evidence_ids": {
+      "default": [],
+      "items": {
+        "type": "string"
+      },
+      "title": "Evidence Ids",
+      "type": "array"
+    },
+    "evidence_gaps": {
+      "default": [],
+      "items": {
+        "type": "string"
+      },
+      "title": "Evidence Gaps",
+      "type": "array"
+    },
+    "risks": {
+      "default": [],
+      "items": {
+        "type": "string"
+      },
+      "title": "Risks",
+      "type": "array"
+    },
+    "quality_flags": {
+      "default": [],
+      "items": {
+        "type": "string"
+      },
+      "title": "Quality Flags",
+      "type": "array"
+    },
+    "contract_version": {
+      "default": "1.1.0",
+      "title": "Contract Version",
+      "type": "string"
+    }
+  },
+  "required": [
+    "gene_symbol",
+    "disease"
+  ],
+  "title": "TargetCard",
+  "type": "object",
+  "$id": "https://deepcamp.local/schemas/target_card.schema.json"
+}

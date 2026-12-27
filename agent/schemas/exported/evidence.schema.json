@@ -1,0 +1,127 @@
+{
+  "$defs": {
+    "EvidenceClass": {
+      "description": "证据等级: 决定一条 claim 能以多强的语气写进报告。",
+      "enum": [
+        "measured",
+        "literature",
+        "model_prediction",
+        "team_inference"
+      ],
+      "title": "EvidenceClass",
+      "type": "string"
+    }
+  },
+  "description": "一条可追溯证据。claim-source 一一对应。",
+  "properties": {
+    "evidence_id": {
+      "title": "Evidence Id",
+      "type": "string"
+    },
+    "evidence_class": {
+      "$ref": "#/$defs/EvidenceClass"
+    },
+    "claim": {
+      "title": "Claim",
+      "type": "string"
+    },
+    "source_uri": {
+      "title": "Source Uri",
+      "type": "string"
+    },
+    "gene_symbol": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Gene Symbol"
+    },
+    "disease": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Disease"
+    },
+    "stance": {
+      "default": "supports",
+      "enum": [
+        "supports",
+        "refutes",
+        "mixed",
+        "uncertain"
+      ],
+      "title": "Stance",
+      "type": "string"
+    },
+    "context": {
+      "additionalProperties": true,
+      "default": {},
+      "title": "Context",
+      "type": "object"
+    },
+    "effect": {
+      "additionalProperties": true,
+      "default": {},
+      "title": "Effect",
+      "type": "object"
+    },
+    "quality_flags": {
+      "default": [],
+      "items": {
+        "type": "string"
+      },
+      "title": "Quality Flags",
+      "type": "array"
+    },
+    "confidence": {
+      "default": "medium",
+      "enum": [
+        "high",
+        "medium",
+        "low"
+      ],
+      "title": "Confidence",
+      "type": "string"
+    },
+    "tool_run_id": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Tool Run Id"
+    },
+    "created_at": {
+      "title": "Created At",
+      "type": "string"
+    },
+    "contract_version": {
+      "default": "1.1.0",
+      "title": "Contract Version",
+      "type": "string"
+    }
+  },
+  "required": [
+    "evidence_class",
+    "claim",
+    "source_uri"
+  ],
+  "title": "Evidence",
+  "type": "object",
+  "$id": "https://deepcamp.local/schemas/evidence.schema.json"
+}

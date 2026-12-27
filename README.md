@@ -22,9 +22,19 @@ schemas/              由 Pydantic 生成的 JSON Schema（公共合同）
 tests/                74 个测试文件
 
 早期阶段模块（后续版本中已不在主链，保留以便复核）：
+agent/                早期 Agent 原型；goldset/ 与闭环 IL-2 基准依赖它运行
+  eval/goldset_runner.py   Gold Set 运行器，退出码可挂 CI
+  closed_loop.py           闭环实验设计（IL-2 benchmark）
 goldset/              20 题评测集（5 Gold + 15 骨架，含阴性与冲突题）+ 评分协议 + baseline
 nature_framework/     Nature 2025 遗传—扰动框架复现（m01–m07 脚本与结果）
 omics_perturbation/   DeltaFactor：组合扰动效应建模与评测
+```
+
+早期模块的运行入口：
+
+```bash
+python -m agent.eval.goldset_runner --level gold   # Gold Set 门槛
+python -m agent.closed_loop                        # 闭环 IL-2 benchmark
 ```
 
 公共合同版本 `2.2.0` 由 `src/target_agent/contracts.py` 定义。

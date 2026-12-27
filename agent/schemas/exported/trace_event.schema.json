@@ -1,0 +1,57 @@
+{
+  "description": "运行轨迹: 每一次状态转移/工具调用/降级/拒绝都留痕。",
+  "properties": {
+    "run_id": {
+      "title": "Run Id",
+      "type": "string"
+    },
+    "task_id": {
+      "title": "Task Id",
+      "type": "string"
+    },
+    "ts": {
+      "title": "Ts",
+      "type": "string"
+    },
+    "event": {
+      "enum": [
+        "state_transition",
+        "tool_call",
+        "critic_check",
+        "degradation",
+        "refusal",
+        "plan",
+        "report"
+      ],
+      "title": "Event",
+      "type": "string"
+    },
+    "detail": {
+      "additionalProperties": true,
+      "default": {},
+      "title": "Detail",
+      "type": "object"
+    },
+    "related_ids": {
+      "additionalProperties": {
+        "type": "string"
+      },
+      "default": {},
+      "title": "Related Ids",
+      "type": "object"
+    },
+    "contract_version": {
+      "default": "1.1.0",
+      "title": "Contract Version",
+      "type": "string"
+    }
+  },
+  "required": [
+    "run_id",
+    "task_id",
+    "event"
+  ],
+  "title": "TraceEvent",
+  "type": "object",
+  "$id": "https://deepcamp.local/schemas/trace_event.schema.json"
+}

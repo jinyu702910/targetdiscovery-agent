@@ -1,0 +1,196 @@
+{
+  "$defs": {
+    "GraphEdge": {
+      "description": "因果图边: weight 符号=方向, 绝对值=效应强度。",
+      "properties": {
+        "source": {
+          "title": "Source",
+          "type": "string"
+        },
+        "target": {
+          "title": "Target",
+          "type": "string"
+        },
+        "weight": {
+          "title": "Weight",
+          "type": "number"
+        },
+        "evidence_ids": {
+          "default": [],
+          "items": {
+            "type": "string"
+          },
+          "title": "Evidence Ids",
+          "type": "array"
+        }
+      },
+      "required": [
+        "source",
+        "target",
+        "weight"
+      ],
+      "title": "GraphEdge",
+      "type": "object"
+    },
+    "GraphModelStats": {
+      "description": "图模型的整体统计(方向预测准确率 + 置换检验)。",
+      "properties": {
+        "n_hits": {
+          "title": "N Hits",
+          "type": "integer"
+        },
+        "n_correct": {
+          "title": "N Correct",
+          "type": "integer"
+        },
+        "permutation_p": {
+          "title": "Permutation P",
+          "type": "number"
+        },
+        "accuracy": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Accuracy"
+        },
+        "method": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Method"
+        },
+        "limitations": {
+          "default": [],
+          "items": {
+            "type": "string"
+          },
+          "title": "Limitations",
+          "type": "array"
+        }
+      },
+      "required": [
+        "n_hits",
+        "n_correct",
+        "permutation_p"
+      ],
+      "title": "GraphModelStats",
+      "type": "object"
+    },
+    "GraphNode": {
+      "description": "因果图节点: gene / program / trait(或 disease)。",
+      "properties": {
+        "id": {
+          "title": "Id",
+          "type": "string"
+        },
+        "type": {
+          "enum": [
+            "gene",
+            "program",
+            "trait",
+            "disease"
+          ],
+          "title": "Type",
+          "type": "string"
+        },
+        "label": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Label"
+        },
+        "correct": {
+          "anyOf": [
+            {
+              "type": "boolean"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Correct"
+        }
+      },
+      "required": [
+        "id",
+        "type"
+      ],
+      "title": "GraphNode",
+      "type": "object"
+    }
+  },
+  "description": "gene → program → trait/disease 因果整合图(v1.1 新增)。\n\n方法学经 Nature (Ota/Spence/Pritchard 2025) 复现验证:\nFig3a β=0.0524 (论文 0.052), P=3.35e-7 (论文 3e-7);\nMCH 方向预测 94/147=64%, 置换 P=2e-4。",
+  "properties": {
+    "graph_id": {
+      "title": "Graph Id",
+      "type": "string"
+    },
+    "trait": {
+      "title": "Trait",
+      "type": "string"
+    },
+    "nodes": {
+      "items": {
+        "$ref": "#/$defs/GraphNode"
+      },
+      "title": "Nodes",
+      "type": "array"
+    },
+    "edges": {
+      "items": {
+        "$ref": "#/$defs/GraphEdge"
+      },
+      "title": "Edges",
+      "type": "array"
+    },
+    "model": {
+      "$ref": "#/$defs/GraphModelStats"
+    },
+    "source_uri": {
+      "title": "Source Uri",
+      "type": "string"
+    },
+    "quality_flags": {
+      "default": [],
+      "items": {
+        "type": "string"
+      },
+      "title": "Quality Flags",
+      "type": "array"
+    },
+    "contract_version": {
+      "default": "1.1.0",
+      "title": "Contract Version",
+      "type": "string"
+    }
+  },
+  "required": [
+    "trait",
+    "nodes",
+    "edges",
+    "model",
+    "source_uri"
+  ],
+  "title": "CausalGraph",
+  "type": "object",
+  "$id": "https://deepcamp.local/schemas/causal_graph.schema.json"
+}

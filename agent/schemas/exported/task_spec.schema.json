@@ -1,0 +1,102 @@
+{
+  "$defs": {
+    "TaskStatus": {
+      "enum": [
+        "pending",
+        "planning",
+        "running",
+        "critiquing",
+        "degraded",
+        "refused",
+        "done",
+        "failed"
+      ],
+      "title": "TaskStatus",
+      "type": "string"
+    }
+  },
+  "description": "用户/上游给 Agent 的任务描述。Planner 只认这个输入。",
+  "properties": {
+    "task_id": {
+      "title": "Task Id",
+      "type": "string"
+    },
+    "question": {
+      "title": "Question",
+      "type": "string"
+    },
+    "disease": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Disease"
+    },
+    "disease_id": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Disease Id"
+    },
+    "entry_mode": {
+      "default": "disease",
+      "enum": [
+        "disease",
+        "gwas_variant",
+        "target_diligence",
+        "custom_omics"
+      ],
+      "title": "Entry Mode",
+      "type": "string"
+    },
+    "candidate_genes": {
+      "default": [],
+      "items": {
+        "type": "string"
+      },
+      "title": "Candidate Genes",
+      "type": "array"
+    },
+    "context": {
+      "additionalProperties": true,
+      "default": {},
+      "title": "Context",
+      "type": "object"
+    },
+    "max_targets": {
+      "default": 10,
+      "title": "Max Targets",
+      "type": "integer"
+    },
+    "status": {
+      "$ref": "#/$defs/TaskStatus",
+      "default": "pending"
+    },
+    "created_at": {
+      "title": "Created At",
+      "type": "string"
+    },
+    "contract_version": {
+      "default": "1.1.0",
+      "title": "Contract Version",
+      "type": "string"
+    }
+  },
+  "required": [
+    "question"
+  ],
+  "title": "TaskSpec",
+  "type": "object",
+  "$id": "https://deepcamp.local/schemas/task_spec.schema.json"
+}

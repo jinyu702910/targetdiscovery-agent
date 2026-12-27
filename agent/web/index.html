@@ -1,0 +1,586 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DeeCamp 科研 Agent · 交互式研究台</title>
+<style>
+  :root{
+    --ink:#1a2332; --sub:#5b6b7f; --line:#e3e8ef; --bg:#f7f8fa; --card:#fff;
+    --blue:#0072B2; --orange:#D55E00; --green:#009E73; --amber:#E69F00; --red:#C0392B;
+    --pos:#B2182B; --neg:#2166AC;
+  }
+  *{box-sizing:border-box; margin:0; padding:0}
+  body{font-family:"Segoe UI","Microsoft YaHei",sans-serif; background:var(--bg);
+       color:var(--ink); line-height:1.55}
+  .wrap{max-width:1180px; margin:0 auto; padding:28px 20px 60px}
+  header h1{font-size:22px; letter-spacing:.5px}
+  header p{color:var(--sub); font-size:13px; margin-top:4px}
+  .badge{display:inline-block; font-size:11px; padding:2px 8px; border-radius:10px;
+         background:#e8f0f7; color:var(--blue); margin-left:8px}
+  .tabs{display:flex; gap:4px; margin-top:18px; border-bottom:2px solid var(--line)}
+  .tab{padding:9px 18px; font-size:14px; font-weight:600; color:var(--sub);
+       cursor:pointer; border:0; background:none; border-bottom:3px solid transparent;
+       margin-bottom:-2px}
+  .tab.active{color:var(--blue); border-bottom-color:var(--blue)}
+  .pane{display:none; padding-top:4px}
+  .pane.active{display:block}
+  .card{background:var(--card); border:1px solid var(--line); border-radius:10px;
+        padding:18px 20px; margin-top:16px}
+  .runbar{display:flex; gap:10px; align-items:center; flex-wrap:wrap}
+  .runbar input[type=text]{flex:1; min-width:220px; padding:10px 14px;
+        border:1px solid var(--line); border-radius:8px; font-size:14px}
+  .runbar button{padding:10px 22px; border:0; border-radius:8px; font-size:14px;
+        font-weight:600; color:#fff; background:var(--blue); cursor:pointer}
+  .runbar button:disabled{background:#9db8c9; cursor:wait}
+  .chip{padding:6px 14px; border:1px solid var(--line); border-radius:16px;
+        font-size:12.5px; background:#fff; color:var(--sub); cursor:pointer}
+  .chip.active{background:#e3f0fa; color:var(--blue); border-color:var(--blue)}
+  .steps{display:flex; gap:6px; margin-top:14px; flex-wrap:wrap}
+  .step{flex:1; min-width:110px; padding:9px 10px; border-radius:8px; font-size:12px;
+        background:#eef1f5; color:var(--sub); border:1px solid var(--line); transition:.3s}
+  .step.active{background:#e3f0fa; color:var(--blue); border-color:var(--blue);
+        box-shadow:0 0 0 2px #0072b222}
+  .step.done{background:#e8f5f0; color:var(--green); border-color:#009e7355}
+  .log{margin-top:14px; background:#10141a; color:#b9c4d0; border-radius:8px;
+       padding:12px 14px; font-family:Consolas,monospace; font-size:11.5px;
+       height:200px; overflow-y:auto}
+  .log .t{color:#54627a}
+  .log .e-plan{color:#7ec8ff}.log .e-tool_call{color:#8fd6a4}
+  .log .e-degradation,.log .e-refusal{color:#ffb27e}
+  .log .e-report{color:#e6c86e}.log .e-critic_check{color:#d3a6ff}
+  table{width:100%; border-collapse:collapse; font-size:13px; margin-top:10px}
+  th,td{padding:7px 9px; border-bottom:1px solid var(--line); text-align:left}
+  th{font-size:11.5px; color:var(--sub); font-weight:600}
+  .bar{display:flex; height:14px; border-radius:3px; overflow:hidden; min-width:130px}
+  .bar div{height:100%}
+  .b-gen{background:var(--blue)}.b-omi{background:var(--orange)}
+  .b-per{background:var(--green)}.b-dru{background:var(--amber)}
+  .decision{font-size:11px; padding:2px 8px; border-radius:10px; background:#fdf0e0;
+        color:var(--orange)}
+  .decision.go{background:#e8f5f0; color:var(--green)}
+  .tcard{border:1px solid var(--line); border-radius:8px; margin-top:12px; overflow:hidden}
+  .tcard summary{padding:12px 16px; cursor:pointer; font-weight:600; list-style:none}
+  .tcard summary::-webkit-details-marker{display:none}
+  .tcard summary .rk{color:var(--sub); font-weight:400; margin-right:8px}
+  .tcard .body{padding:0 16px 14px; font-size:13px; border-top:1px solid var(--line)}
+  .tcard .body p{margin-top:8px}
+  .tag{display:inline-block; font-size:11px; padding:1px 7px; border-radius:9px;
+       margin:2px 3px 0 0}
+  .tag.measured{background:#e8f5f0; color:var(--green)}
+  .tag.literature{background:#e8f0f7; color:var(--blue)}
+  .tag.model_prediction{background:#f3eafa; color:#7d3cc8}
+  .tag.gap{background:#fdf0e0; color:var(--orange)}
+  .tag.risk{background:#fbe6e3; color:var(--red)}
+  .evrow{font-size:12px; padding:6px 8px; border-bottom:1px dashed var(--line)}
+  .evrow a{color:var(--blue); text-decoration:none; word-break:break-all}
+  .report{font-size:13.5px}
+  .report h1{font-size:18px; margin:14px 0 8px}
+  .report h2{font-size:15px; margin:16px 0 6px; color:var(--blue)}
+  .report p,.report li{margin:5px 0}
+  .report ul,.report ol{padding-left:22px}
+  .report table{font-size:12px}
+  .report code{background:#eef1f5; padding:1px 5px; border-radius:4px; font-size:12px}
+  .figs{display:flex; gap:12px; flex-wrap:wrap}
+  .figs figure{flex:1; min-width:280px}
+  .figs img{width:100%; border:1px solid var(--line); border-radius:8px}
+  .figs figcaption{font-size:11.5px; color:var(--sub); margin-top:4px; text-align:center}
+  #status{margin-top:10px; font-size:13px; color:var(--sub)}
+  .hidden{display:none}
+  /* 因果图 */
+  #graphWrap{position:relative}
+  #graphTip{position:absolute; pointer-events:none; background:#10141a; color:#e8eef4;
+       font-size:12px; padding:8px 11px; border-radius:8px; max-width:280px;
+       display:none; z-index:5; line-height:1.45}
+  .gnode{cursor:pointer}
+  .gnode text{font-size:10px; font-weight:600}
+  .gedge{transition:opacity .15s}
+  .legend{font-size:12px; color:var(--sub); display:flex; gap:16px; flex-wrap:wrap;
+       margin-top:8px}
+  .sw{display:inline-block; width:22px; height:4px; border-radius:2px;
+       vertical-align:middle; margin-right:5px}
+  /* 闭环 */
+  .cl-controls{display:flex; gap:10px; align-items:center; flex-wrap:wrap; margin-top:6px}
+  .cl-controls select,.cl-controls input{padding:8px 10px; border:1px solid var(--line);
+       border-radius:8px; font-size:13px}
+  #clChart{width:100%; height:auto}
+  .clstat{display:flex; gap:26px; flex-wrap:wrap; margin-top:10px}
+  .clstat .num{font-size:26px; font-weight:700}
+  .clstat .lbl{font-size:12px; color:var(--sub)}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1>DeeCamp 科研 Agent · 交互式研究台
+      <span class="badge">Best-Practice 对齐 · v1.1</span></h1>
+    <p>任务拆解 → 证据检索 → 因果整合 → 可追溯报告 · FACT/OBSERVED/PREDICTED/INFERRED 四级表达 · OOD 降级与拒绝</p>
+  </header>
+
+  <div class="tabs">
+    <button class="tab active" data-pane="agent" onclick="showPane('agent')">🧬 靶点研究台</button>
+    <button class="tab" data-pane="graph" onclick="showPane('graph')">🕸 因果程序图</button>
+    <button class="tab" data-pane="loop" onclick="showPane('loop')">🔁 闭环实验设计</button>
+    <button class="tab" data-pane="figs" onclick="showPane('figs')">📊 证据图集</button>
+  </div>
+
+  <!-- ==================== 研究台 ==================== -->
+  <div class="pane active" id="pane-agent">
+    <div class="card">
+      <div class="runbar">
+        <input type="text" id="disease" value="ulcerative colitis" placeholder="输入疾病英文名">
+        <button id="runBtn" onclick="startRun()">▶ 运行 Agent</button>
+      </div>
+      <div class="runbar" style="margin-top:10px">
+        <span style="font-size:12.5px;color:var(--sub)">快捷疾病:</span>
+        <button class="chip active" onclick="setDisease(this,'ulcerative colitis')">溃疡性结肠炎 UC</button>
+        <button class="chip" onclick="setDisease(this,'Crohn\'s disease')">克罗恩病 Crohn's</button>
+        <button class="chip" onclick="setDisease(this,'rheumatoid arthritis')">类风湿关节炎 RA</button>
+        <button class="chip" onclick="setDisease(this,'type 2 diabetes mellitus')">2 型糖尿病 T2D</button>
+      </div>
+      <div id="status">就绪。UC 缓存后秒级; 新疾病首次约 90 秒(真实网络检索)。</div>
+      <div class="steps" id="steps"></div>
+      <div class="log hidden" id="log"></div>
+    </div>
+
+    <div class="card hidden" id="rankCard">
+      <b>候选靶点排序</b> <span style="font-size:12px;color:var(--sub)">四维透明加权: 遗传0.30 · 组学0.30 · 扰动0.25 · 成药性0.15 · 缺数据维度记 0 分并列证据缺口</span>
+      <table id="rankTable">
+        <thead><tr><th>#</th><th>基因</th><th>得分分解</th><th>总分</th><th>Go/No-Go</th><th>缺口</th></tr></thead>
+        <tbody></tbody>
+      </table>
+    </div>
+
+    <div class="card hidden" id="cardsCard"><b>TargetCard 靶点档案</b><div id="cardsBox"></div></div>
+    <div class="card hidden" id="evCard"><b>证据库</b> <span id="evSummary" style="font-size:12px;color:var(--sub)"></span><div id="evBox" style="margin-top:8px"></div></div>
+    <div class="card hidden" id="repCard"><b>研究报告</b><div class="report" id="reportBox"></div></div>
+  </div>
+
+  <!-- ==================== 因果图 ==================== -->
+  <div class="pane" id="pane-graph">
+    <div class="card">
+      <b>Gene → Program → Trait 因果整合图(MCH)</b>
+      <span style="font-size:12px;color:var(--sub)">
+        Nature 2025 框架本地复现 · 方向预测 <b>94/147 = 64%</b>(置换 P=2e-4)·
+        悬停节点查看连接与效应强度</span>
+      <div id="graphWrap"><svg id="graphSvg" width="100%" height="640"></svg>
+        <div id="graphTip"></div></div>
+      <div class="legend">
+        <span><span class="sw" style="background:var(--pos)"></span>正效应(促进)</span>
+        <span><span class="sw" style="background:var(--neg)"></span>负效应(抑制)</span>
+        <span>🟢 方向预测正确的基因</span>
+        <span>⚪ 方向未命中的基因</span>
+        <span>线粗 = 联合回归效应强度</span>
+      </div>
+    </div>
+    <div class="card">
+      <b>方法学复现精度</b>
+      <table>
+        <thead><tr><th>指标</th><th>本地复现</th><th>论文值</th><th>结论</th></tr></thead>
+        <tbody>
+          <tr><td>Fig3a 回归系数 β</td><td>0.0524</td><td>0.052</td><td>✅ 一致</td></tr>
+          <tr><td>Fig3a P 值</td><td>3.35×10⁻⁷</td><td>3×10⁻⁷</td><td>✅ 一致</td></tr>
+          <tr><td>HBA1 全基因组排名</td><td>#2 / 8,248</td><td>#1(论文称最高)</td><td>✅ 一致(BPTF 略高,可解释)</td></tr>
+          <tr><td>MCH burden 显著 program</td><td>6/60(血红蛋白+5 细胞周期)</td><td>血红蛋白+细胞周期</td><td>✅ 一致</td></tr>
+          <tr><td>方向预测准确率</td><td>64% (94/147)</td><td>73% (43/59)</td><td>⚠️ hit 阈值口径不同, 已如实说明</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- ==================== 闭环实验 ==================== -->
+  <div class="pane" id="pane-loop">
+    <div class="card">
+      <b>闭环扰动实验设计(IL-2 benchmark)</b>
+      <span style="font-size:12px;color:var(--sub)">
+        BioDiscoveryAgent 模式自研实现 · Oracle = IL-2 全基因组筛选真值(18,939 基因 / 654 命中)·
+        每轮提案经审查(非法符号/已测/重复拒绝)</span>
+      <div class="cl-controls">
+        <select id="clProposer">
+          <option value="crispra_prior">CRISPRa 实测先验(我们的数据)</option>
+          <option value="random">随机基线</option>
+          <option value="llm">LLM(无密钥自动降级)</option>
+        </select>
+        <label style="font-size:13px">轮次 <input id="clRounds" type="number" value="5" min="1" max="10" style="width:56px"></label>
+        <label style="font-size:13px">每轮基因数 <input id="clBatch" type="number" value="32" min="4" max="128" style="width:64px"></label>
+        <button class="chip" id="clBtn" onclick="runClosedLoop()">▶ 运行闭环</button>
+        <span id="clStatus" style="font-size:12.5px;color:var(--sub)"></span>
+      </div>
+      <div class="clstat" id="clStats"></div>
+      <svg id="clChart" viewBox="0 0 720 300" preserveAspectRatio="xMidYMid meet"></svg>
+      <div class="legend" id="clLegend"></div>
+    </div>
+  </div>
+
+  <!-- ==================== 图集 ==================== -->
+  <div class="pane" id="pane-figs">
+    <div class="card">
+      <b>Nature 框架复现图(英文 · 300dpi · 发表级)</b>
+      <div class="figs">
+        <figure><img src="/nfig/FigN1_hba1_mch_replication.png" alt=""><figcaption>FigN1 · Fig3a 精确复现: HBA1 调控效应预测 MCH burden(β=0.0524)</figcaption></figure>
+        <figure><img src="/nfig/FigN2_genomewide_regulator_burden.png" alt=""><figcaption>FigN2 · 全基因组 regulator–burden 扫描 + 六性状 QQ 图</figcaption></figure>
+        <figure><img src="/nfig/FigN3_program_level_replication.png" alt=""><figcaption>FigN3 · program 层级复现(MCH/RDW/IRF 三性状)</figcaption></figure>
+        <figure><img src="/nfig/FigN4_uc_transplant.png" alt=""><figcaption>FigN4 · UC 移植: CD27 疾病对齐 #1/71 + 功效免责</figcaption></figure>
+        <figure><img src="/nfig/FigN5_mch_causal_graph.png" alt=""><figcaption>FigN5 · MCH 因果图静态版(方向预测 94/147)</figcaption></figure>
+      </div>
+    </div>
+    <div class="card">
+      <b>扰动与靶点图(600dpi)</b>
+      <div class="figs">
+        <figure><img src="/figures/Fig1_disease_perturbation.png" alt=""><figcaption>Fig1 · UC 差异表达火山图 + Tier A 实测 CRISPRa 效应</figcaption></figure>
+        <figure><img src="/figures/Fig2_deltafactor_benchmark.png" alt=""><figcaption>Fig2 · DeltaFactor benchmark(组合泛化 r=0.888)</figcaption></figure>
+        <figure><img src="/figures/Fig3_target_ranking.png" alt=""><figcaption>Fig3 · 候选靶点四维评分分解</figcaption></figure>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+/* ================= 通用 ================= */
+function esc(s){return String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]))}
+
+function showPane(name){
+  document.querySelectorAll(".tab").forEach(t=>t.classList.toggle("active", t.dataset.pane===name));
+  document.querySelectorAll(".pane").forEach(p=>p.classList.toggle("active", p.id==="pane-"+name));
+  if(name==="graph" && !GRAPH.loaded) loadGraph();
+  if(name==="loop" && !CL.loaded) loadClosedLoopRuns();
+}
+
+function setDisease(btn, name){
+  document.querySelectorAll(".chip").forEach(c=>c.classList.remove("active"));
+  btn.classList.add("active");
+  document.getElementById("disease").value = name;
+}
+
+/* ================= 研究台 ================= */
+const STEP_DEFS = [
+  ["plan","① 任务拆解"],["tool_call","② 工具调用"],["ranked","③ 靶点排序"],
+  ["cards_built","④ TargetCard"],["critic_check","⑤ Critic 质检"],["report","⑥ 报告生成"]
+];
+let pollTimer = null;
+
+function renderSteps(activeEvent){
+  const order = STEP_DEFS.map(s=>s[0]);
+  let html = "";
+  const ai = activeEvent ? order.indexOf(activeEvent) : -1;
+  STEP_DEFS.forEach(([ev,label],i)=>{
+    let cls="step";
+    if(ai>=0 && i<ai) cls+=" done"; else if(i===ai) cls+=" active";
+    html += `<div class="${cls}">${label}</div>`;
+  });
+  document.getElementById("steps").innerHTML = html;
+}
+
+async function startRun(){
+  const btn = document.getElementById("runBtn");
+  btn.disabled = true;
+  document.getElementById("status").textContent = "启动中…";
+  ["rankCard","cardsCard","evCard","repCard"].forEach(id=>document.getElementById(id).classList.add("hidden"));
+  const log = document.getElementById("log");
+  log.classList.remove("hidden"); log.innerHTML = "";
+  renderSteps("plan");
+  const disease = document.getElementById("disease").value.trim();
+  const r = await fetch("/api/run",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({disease})});
+  const {job_id} = await r.json();
+  let seen = 0;
+  pollTimer = setInterval(async ()=>{
+    const s = await (await fetch("/api/status/"+job_id)).json();
+    const logEl = document.getElementById("log");
+    for(; seen < s.traces.length; seen++){
+      const t = s.traces[seen];
+      const div = document.createElement("div");
+      div.innerHTML = `<span class="t">${t.ts}</span> <span class="e-${t.event}">${t.event}</span> ${esc(JSON.stringify(t.detail)).slice(0,220)}`;
+      logEl.appendChild(div);
+      logEl.scrollTop = logEl.scrollHeight;
+      if(["plan","tool_call","critic_check","report"].includes(t.event)) renderSteps(t.event);
+      if(t.event==="state_transition" && t.detail.to==="ranked") renderSteps("ranked");
+      if(t.event==="state_transition" && t.detail.to==="cards_built") renderSteps("cards_built");
+    }
+    document.getElementById("status").textContent =
+      `运行中… 已产生 ${s.traces.length} 条 Trace`;
+    if(s.done){
+      clearInterval(pollTimer); btn.disabled = false;
+      document.getElementById("status").textContent =
+        `完成: ${s.status}(可再次运行, 缓存后秒级)`;
+      renderSteps("report");
+      loadResult(job_id);
+    }
+  }, 1000);
+}
+
+function scoreBar(c){
+  const s = c.scores;
+  const w = v => (v*100).toFixed(1);
+  return `<div class="bar" title="遗传${s.genetics} 组学${s.omics} 扰动${s.perturbation} 成药${s.druggability}">
+    <div class="b-gen" style="width:${w(s.genetics*0.30)}%"></div>
+    <div class="b-omi" style="width:${w(s.omics*0.30)}%"></div>
+    <div class="b-per" style="width:${w(s.perturbation*0.25)}%"></div>
+    <div class="b-dru" style="width:${w(s.druggability*0.15)}%"></div></div>`;
+}
+
+async function loadResult(job_id){
+  const r = await (await fetch("/api/result/"+job_id)).json();
+  const tb = document.querySelector("#rankTable tbody");
+  tb.innerHTML = "";
+  r.cards.forEach(c=>{
+    const tr = document.createElement("tr");
+    tr.innerHTML = `<td>${c.rank}</td><td><b><i>${esc(c.gene_symbol)}</i></b></td>
+      <td>${scoreBar(c)}</td><td><b>${c.scores.total.toFixed(3)}</b></td>
+      <td><span class="decision ${c.validation_plan.go_no_go==='go'?'go':''}">${c.validation_plan.go_no_go}</span></td>
+      <td>${c.evidence_gaps.length||"—"}</td>`;
+    tb.appendChild(tr);
+  });
+  document.getElementById("rankCard").classList.remove("hidden");
+  const box = document.getElementById("cardsBox");
+  box.innerHTML = "";
+  r.cards.forEach(c=>{
+    const d = document.createElement("details");
+    d.className = "tcard";
+    const pert = (c.perturbation||[]).map(p=>
+      p.kind==="observed"
+        ? `<span class="tag measured">实测 ${p.assay} log2FC=${p.log2fc?.toFixed(2)} [${p.ci95?.[0]?.toFixed(2)},${p.ci95?.[1]?.toFixed(2)}]</span>`
+        : `<span class="tag model_prediction">预测 ${p.assay} r=${p.pearson_r_benchmark?.toFixed(2)}</span>`).join("");
+    d.innerHTML = `<summary><span class="rk">#${c.rank}</span><i>${esc(c.gene_symbol)}</i>
+        <span class="decision" style="margin-left:10px">${c.validation_plan.go_no_go}</span></summary>
+      <div class="body">
+        <p><b>疾病语境:</b> ${esc((c.disease_context.significant_contexts||[]).join(", ")||"无显著分层")}
+           (方向一致性: ${c.disease_context.direction_consensus})</p>
+        <p><b>扰动:</b> ${pert||'<span class="tag gap">无覆盖(OOD)</span>'}</p>
+        <p><b>药物路线:</b> ${c.drug_route? esc(c.drug_route.drugs.join(", ")||"无已知药物"):"无数据"}
+           ${c.drug_route?.max_clinical_phase? " · 最高阶段 "+c.drug_route.max_clinical_phase:""}</p>
+        <p><b>体外验证:</b> ${esc(c.validation_plan.in_vitro[0])}</p>
+        <p><b>体内验证:</b> ${esc(c.validation_plan.in_vivo[0])}</p>
+        ${c.evidence_gaps.length? `<p>${c.evidence_gaps.map(g=>`<span class="tag gap">缺口: ${esc(g)}</span>`).join("")}</p>`:""}
+        ${c.risks.length? `<p>${c.risks.map(g=>`<span class="tag risk">风险: ${esc(g)}</span>`).join("")}</p>`:""}
+      </div>`;
+    box.appendChild(d);
+  });
+  document.getElementById("cardsCard").classList.remove("hidden");
+  const cls = {measured:0,literature:0,model_prediction:0,team_inference:0};
+  const CC = {measured:"OBSERVED",literature:"FACT",model_prediction:"PREDICTED",team_inference:"INFERRED"};
+  r.evidences.forEach(e=>cls[e.evidence_class]=(cls[e.evidence_class]||0)+1);
+  document.getElementById("evSummary").textContent =
+    `共 ${r.evidences.length} 条 | FACT ${cls.literature} · OBSERVED ${cls.measured} · PREDICTED ${cls.model_prediction} · INFERRED ${cls.team_inference}`;
+  const evBox = document.getElementById("evBox");
+  evBox.innerHTML = r.evidences.slice(0,30).map(e=>
+    `<div class="evrow"><span class="tag ${e.evidence_class}">${CC[e.evidence_class]||e.evidence_class}</span>
+     ${(e.stance&&e.stance!=="supports")?`<span class="tag risk">${e.stance}</span>`:""}
+     ${esc(e.claim).slice(0,160)} <a href="${esc(e.source_uri)}" target="_blank">↗来源</a></div>`).join("")
+    + (r.evidences.length>30? `<div class="evrow">… 其余 ${r.evidences.length-30} 条见 runs 目录 evidences.jsonl</div>`:"");
+  document.getElementById("evCard").classList.remove("hidden");
+  document.getElementById("reportBox").innerHTML = mdLite(r.report_md);
+  document.getElementById("repCard").classList.remove("hidden");
+}
+
+function mdLite(md){
+  const lines = md.split("\n"); let html="", inTable=false, inList=false;
+  const inline = s => esc(s).replace(/\*\*(.+?)\*\*/g,"<b>$1</b>")
+    .replace(/`(.+?)`/g,"<code>$1</code>").replace(/\[(.+?)\]\((.+?)\)/g,'<a href="$2" target="_blank">$1</a>');
+  for(const line of lines){
+    if(line.startsWith("|")){
+      const cells = line.split("|").slice(1,-1).map(c=>c.trim());
+      if(cells.every(c=>/^-+$/.test(c.replace(/:/g,"")))) continue;
+      if(!inTable){html+="<table>"; inTable=true}
+      html += "<tr>"+cells.map(c=>`<td>${inline(c)}</td>`).join("")+"</tr>";
+      continue;
+    } else if(inTable){html+="</table>"; inTable=false}
+    if(line.startsWith("- ")){ if(!inList){html+="<ul>";inList=true} html+=`<li>${inline(line.slice(2))}</li>`; continue }
+    else if(line.match(/^\d+\. /)){ html+=`<p>${inline(line)}</p>`; continue }
+    else if(inList){html+="</ul>"; inList=false}
+    if(line.startsWith("# ")) html+=`<h1>${inline(line.slice(2))}</h1>`;
+    else if(line.startsWith("## ")) html+=`<h2>${inline(line.slice(3))}</h2>`;
+    else if(line.trim()) html+=`<p>${inline(line)}</p>`;
+  }
+  if(inTable) html+="</table>"; if(inList) html+="</ul>";
+  return html;
+}
+
+/* ================= 因果图(交互 SVG) ================= */
+const GRAPH = {loaded:false, data:null};
+const POS="#B2182B", NEG="#2166AC";
+
+async function loadGraph(){
+  const g = await (await fetch("/api/causal_graph")).json();
+  GRAPH.data = g; GRAPH.loaded = true;
+  drawGraph(g);
+}
+
+function drawGraph(g){
+  const svg = document.getElementById("graphSvg");
+  const W = 1100, H = 640;
+  svg.setAttribute("viewBox", `0 0 ${W} ${H}`);
+  const genes = g.nodes.filter(n=>n.type==="gene");
+  const progs = g.nodes.filter(n=>n.type==="program");
+  const trait = g.nodes.find(n=>n.type==="trait");
+  const pos = {};
+  // 基因列: 按主连 program 排序, 均匀分布
+  const g2p = {};
+  g.edges.filter(e=>progs.some(p=>p.id===e.target) && genes.some(x=>x.id===e.source))
+         .forEach(e=>{(g2p[e.source]=g2p[e.source]||[]).push(e.target)});
+  const pOrder = progs.map(p=>p.id);
+  const geneSorted = [...genes].sort((a,b)=>{
+    const pa = (g2p[a.id]||["ZZZ"]).map(x=>pOrder.indexOf(x));
+    const pb = (g2p[b.id]||["ZZZ"]).map(x=>pOrder.indexOf(x));
+    return Math.min(...pa) - Math.min(...pb);
+  });
+  geneSorted.forEach((n,i)=> pos[n.id]={x:40, y:24+i*(H-48)/Math.max(geneSorted.length-1,1)});
+  progs.forEach((n,i)=> pos[n.id]={x:480, y:24+i*(H-48)/Math.max(progs.length-1,1)});
+  if(trait) pos[trait.id]={x:1000, y:H/2};
+
+  const NS="http://www.w3.org/2000/svg";
+  const mk=(tag,attrs)=>{const e=document.createElementNS(NS,tag);
+    for(const k in attrs)e.setAttribute(k,attrs[k]); return e};
+  svg.innerHTML = "";
+
+  const edgeEls = [];
+  g.edges.forEach(e=>{
+    if(!pos[e.source]||!pos[e.target]) return;
+    const a=pos[e.source], b=pos[e.target];
+    const c = e.weight>0?POS:NEG;
+    const w = e.target===(trait&&trait.id) ? Math.min(Math.abs(e.weight)*34+0.7,5) : 0.8;
+    const mx=(a.x+b.x)/2;
+    const path = mk("path",{d:`M${a.x+52},${a.y} C${mx},${a.y} ${mx},${b.y} ${b.x-8},${b.y}`,
+      stroke:c,"stroke-width":w,fill:"none",opacity:e.target===(trait&&trait.id)?0.55:0.22,
+      class:"gedge"});
+    path.dataset.source=e.source; path.dataset.target=e.target;
+    svg.appendChild(path); edgeEls.push(path);
+  });
+
+  const tip = document.getElementById("graphTip");
+  function highlight(id){
+    edgeEls.forEach(p=>{
+      const on = p.dataset.source===id||p.dataset.target===id;
+      p.style.opacity = on? (Math.abs(parseFloat(p.getAttribute("stroke-width")))>1?0.9:0.75) : 0.04;
+    });
+  }
+  function unhighlight(){ edgeEls.forEach(p=>p.style.opacity=""); }
+
+  g.nodes.forEach(n=>{
+    if(!pos[n.id]) return;
+    const p = pos[n.id];
+    const grp = mk("g",{class:"gnode"});
+    let box;
+    if(n.type==="trait"){
+      box = mk("rect",{x:p.x-46,y:p.y-22,width:92,height:44,rx:12,fill:"#4A2F47"});
+      grp.appendChild(box);
+      const t = mk("text",{x:p.x,y:p.y+5,"text-anchor":"middle",fill:"#fff","font-size":16,"font-weight":700});
+      t.textContent = n.id; grp.appendChild(t);
+    } else if(n.type==="program"){
+      box = mk("rect",{x:p.x-10,y:p.y-16,width:200,height:32,rx:8,fill:"#E8F0E9",stroke:"#355C52"});
+      grp.appendChild(box);
+      const t = mk("text",{x:p.x+90,y:p.y+3,"text-anchor":"middle",fill:"#22352e"});
+      t.textContent = (n.label||n.id).slice(0,34); grp.appendChild(t);
+    } else {
+      box = mk("rect",{x:p.x-4,y:p.y-9,width:76,height:18,rx:5,
+        fill:n.correct?"#2A7A2A":"#9aa0a6"});
+      grp.appendChild(box);
+      const t = mk("text",{x:p.x+34,y:p.y+3.5,"text-anchor":"middle",fill:"#fff","font-size":9});
+      t.textContent = n.id; grp.appendChild(t);
+    }
+    grp.addEventListener("mouseenter",ev=>{
+      highlight(n.id);
+      const deg = g.edges.filter(e=>e.source===n.id||e.target===n.id);
+      const top = deg.slice().sort((a,b)=>Math.abs(b.weight)-Math.abs(a.weight)).slice(0,4)
+        .map(e=>`${e.source}→${e.target}: ${e.weight>0?"+":""}${e.weight.toFixed(4)}`).join("<br>");
+      tip.innerHTML = `<b>${esc(n.id)}</b> ${n.type==="program"?esc(n.label||""):""}<br>
+        <span style="color:#8fa3b8">${n.type} · ${deg.length} 条边${n.correct!==undefined?(n.correct?" · 方向预测✓":" · 方向预测✗"):""}</span><br>${top}`;
+      tip.style.display="block";
+    });
+    grp.addEventListener("mousemove",ev=>{
+      const wr = document.getElementById("graphWrap").getBoundingClientRect();
+      tip.style.left = Math.min(ev.clientX-wr.left+14, wr.width-300)+"px";
+      tip.style.top = (ev.clientY-wr.top+10)+"px";
+    });
+    grp.addEventListener("mouseleave",()=>{unhighlight(); tip.style.display="none";});
+    svg.appendChild(grp);
+  });
+}
+
+/* ================= 闭环实验 ================= */
+const CL = {loaded:false};
+const CL_COLORS = {"random":"#9aa0a6","crispra_prior":"#B2182B","llm":"#0072B2"};
+const CL_NAMES = {"random":"随机基线","crispra_prior":"CRISPRa 实测先验","llm":"LLM"};
+
+async function loadClosedLoopRuns(){
+  CL.loaded = true;
+  const runs = await (await fetch("/api/closed_loop")).json();
+  drawClosedLoop(runs);
+}
+
+async function runClosedLoop(){
+  const btn = document.getElementById("clBtn");
+  btn.disabled = true;
+  document.getElementById("clStatus").textContent = "运行中(本地秒级)…";
+  const body = {proposer: document.getElementById("clProposer").value,
+    rounds: +document.getElementById("clRounds").value,
+    batch: +document.getElementById("clBatch").value, seed: 7};
+  await fetch("/api/closed_loop/run",{method:"POST",
+    headers:{"Content-Type":"application/json"},body:JSON.stringify(body)});
+  const runs = await (await fetch("/api/closed_loop")).json();
+  document.getElementById("clStatus").textContent = "完成";
+  btn.disabled = false;
+  drawClosedLoop(runs);
+}
+
+function drawClosedLoop(runs){
+  const svg = document.getElementById("clChart");
+  const NS="http://www.w3.org/2000/svg";
+  const mk=(tag,attrs)=>{const e=document.createElementNS(NS,tag);
+    for(const k in attrs)e.setAttribute(k,attrs[k]); return e};
+  svg.innerHTML = "";
+  if(!runs.length){
+    svg.appendChild(mk("text",{x:360,y:150,"text-anchor":"middle",fill:"#5b6b7f","font-size":14}))
+      .textContent = "暂无闭环运行记录, 点击 ▶ 运行闭环";
+    return;
+  }
+  const byName = {};
+  runs.forEach(r=>{ if(!byName[r.proposer] || r.run_id>byName[r.proposer].run_id) byName[r.proposer]=r; });
+  const series = Object.values(byName);
+  const W=720,H=300,padL=52,padB=36,padT=18,padR=14;
+  const maxR = Math.max(...series.map(s=>s.rounds));
+  const maxY = Math.max(...series.map(s=>Math.max(...s.cum_hits)),
+                        ...series.map(s=>Math.max(...s.random_expectation_cum_hits)))+2;
+  const X=i=>padL+(W-padL-padR)*(i+1)/maxR, Y=v=>H-padB-(H-padT-padB)*v/maxY;
+  for(let v=0;v<=maxY;v+=Math.ceil(maxY/6)){
+    svg.appendChild(mk("line",{x1:padL,y1:Y(v),x2:W-padR,y2:Y(v),stroke:"#e3e8ef"}));
+    const t=mk("text",{x:padL-8,y:Y(v)+4,"text-anchor":"end","font-size":11,fill:"#5b6b7f"});
+    t.textContent=v; svg.appendChild(t);
+  }
+  for(let i=0;i<maxR;i++){
+    const t=mk("text",{x:X(i),y:H-padB+16,"text-anchor":"middle","font-size":11,fill:"#5b6b7f"});
+    t.textContent="R"+(i+1); svg.appendChild(t);
+  }
+  const ref = series[0];
+  if(ref){
+    const pts = ref.random_expectation_cum_hits.map((v,i)=>`${X(i)},${Y(v)}`).join(" ");
+    svg.appendChild(mk("polyline",{points:pts,fill:"none",stroke:"#10141a","stroke-width":1.2,"stroke-dasharray":"5,4"}));
+  }
+  const legend = [];
+  series.forEach(s=>{
+    const c = CL_COLORS[s.proposer]||"#D55E00";
+    const pts = s.cum_hits.map((v,i)=>`${X(i)},${Y(v)}`).join(" ");
+    svg.appendChild(mk("polyline",{points:pts,fill:"none",stroke:c,"stroke-width":2.4}));
+    s.cum_hits.forEach((v,i)=> svg.appendChild(mk("circle",{cx:X(i),cy:Y(v),r:3.4,fill:c})));
+    const final = s.cum_hits[s.cum_hits.length-1];
+    const lab = mk("text",{x:X(s.cum_hits.length-1)+8,y:Y(final)+4,"font-size":12,"font-weight":700,fill:c});
+    lab.textContent = `${CL_NAMES[s.proposer]||s.proposer} ${final}`;
+    svg.appendChild(lab);
+    legend.push(`<span><span class="sw" style="background:${c}"></span>${CL_NAMES[s.proposer]||s.proposer}(累计 ${final} hits)</span>`);
+  });
+  legend.push(`<span><span class="sw" style="background:#10141a"></span>随机期望(虚线)</span>`);
+  document.getElementById("clLegend").innerHTML = legend.join("");
+  const st = series.find(s=>s.proposer==="crispra_prior");
+  const ra = series.find(s=>s.proposer==="random");
+  if(st){
+    document.getElementById("clStats").innerHTML = `
+      <div><div class="num" style="color:#B2182B">${st.cum_hits[st.cum_hits.length-1]}</div><div class="lbl">CRISPRa 先验累计命中</div></div>
+      <div><div class="num" style="color:#9aa0a6">${ra?ra.cum_hits[ra.cum_hits.length-1]:"—"}</div><div class="lbl">随机基线累计命中</div></div>
+      <div><div class="num">${st.random_expectation_cum_hits[st.random_expectation_cum_hits.length-1]}</div><div class="lbl">随机期望命中</div></div>
+      <div><div class="num" style="color:#009E73">${st.n_universe.toLocaleString()}</div><div class="lbl">筛选宇宙基因数</div></div>`;
+  }
+}
+
+renderSteps(null);
+</script>
+</body>
+</html>

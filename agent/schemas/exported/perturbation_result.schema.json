@@ -1,0 +1,114 @@
+{
+  "description": "扰动结果(实测或预测)。CRISPRa 方向性警告内建。",
+  "properties": {
+    "gene_symbol": {
+      "title": "Gene Symbol",
+      "type": "string"
+    },
+    "kind": {
+      "enum": [
+        "observed",
+        "predicted"
+      ],
+      "title": "Kind",
+      "type": "string"
+    },
+    "assay": {
+      "title": "Assay",
+      "type": "string"
+    },
+    "direction": {
+      "enum": [
+        "up",
+        "down",
+        "unclear"
+      ],
+      "title": "Direction",
+      "type": "string"
+    },
+    "log2fc": {
+      "anyOf": [
+        {
+          "type": "number"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Log2Fc"
+    },
+    "ci95": {
+      "anyOf": [
+        {
+          "items": {
+            "type": "number"
+          },
+          "type": "array"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Ci95"
+    },
+    "fdr": {
+      "anyOf": [
+        {
+          "type": "number"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Fdr"
+    },
+    "pearson_r_benchmark": {
+      "anyOf": [
+        {
+          "type": "number"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Pearson R Benchmark"
+    },
+    "context": {
+      "additionalProperties": true,
+      "default": {},
+      "title": "Context",
+      "type": "object"
+    },
+    "source_uri": {
+      "title": "Source Uri",
+      "type": "string"
+    },
+    "quality_flags": {
+      "default": [],
+      "items": {
+        "type": "string"
+      },
+      "title": "Quality Flags",
+      "type": "array"
+    },
+    "contract_version": {
+      "default": "1.1.0",
+      "title": "Contract Version",
+      "type": "string"
+    }
+  },
+  "required": [
+    "gene_symbol",
+    "kind",
+    "assay",
+    "direction",
+    "source_uri"
+  ],
+  "title": "PerturbationResult",
+  "type": "object",
+  "$id": "https://deepcamp.local/schemas/perturbation_result.schema.json"
+}
